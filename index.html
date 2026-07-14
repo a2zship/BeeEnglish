@@ -381,23 +381,42 @@ function chonGiongNoiTot(){
   return usVoice || en[0];
 }
 let ttsKeepAliveTimer = null;
+let ttsDangDoc = false;
 function noiTo(text){
   if(!('speechSynthesis' in window)){ toast('Trình duyệt không hỗ trợ đọc to. Em hãy tự đọc văn bản nhé!'); return; }
   window.speechSynthesis.cancel();
   clearInterval(ttsKeepAliveTimer);
-  // Chia nhỏ theo câu để đọc mượt hơn — Chrome có lỗi tự treo/ngắt giọng đọc với 1 câu quá dài (~15s).
+  // Chia nhỏ theo câu và đọc TUẦN TỰ (chờ onend mới đọc câu tiếp) thay vì gọi speak() liên tiếp:
+  // Safari/Chrome trên điện thoại thường chỉ phát câu đầu tiên rồi im lặng nếu gọi speak() nhiều lần
+  // dồn dập — đọc tuần tự qua onend là cách hoạt động ổn định trên cả máy tính lẫn điện thoại.
   const cauArr = (String(text).match(/[^.!?]+[.!?]*/g) || [text]).map(c => c.trim()).filter(Boolean);
   const giong = chonGiongNoiTot();
-  cauArr.forEach((cau, i) => {
-    const u = new SpeechSynthesisUtterance(cau);
+  ttsDangDoc = true;
+  let i = 0;
+  let daBaoLoi = false;
+  function docCauTiepTheo(){
+    if(i >= cauArr.length){ ttsDangDoc = false; clearInterval(ttsKeepAliveTimer); return; }
+    const u = new SpeechSynthesisUtterance(cauArr[i]);
     u.lang = 'en-US'; u.rate = 0.92;
     if(giong) u.voice = giong;
-    if(i === cauArr.length - 1) u.onend = () => clearInterval(ttsKeepAliveTimer);
+    u.onend = () => { i++; docCauTiepTheo(); };
+    u.onerror = () => {
+      if(!daBaoLoi){ daBaoLoi = true; toast('Không phát được âm thanh. Em kiểm tra loa/công tắc im lặng trên điện thoại nhé.'); }
+      i++; docCauTiepTheo();
+    };
     window.speechSynthesis.speak(u);
-  });
-  // Vá lỗi Chrome/Edge tự ngắt giọng đọc giữa chừng với văn bản dài: giữ luồng chạy bằng pause/resume định kỳ.
+  }
+  docCauTiepTheo();
+  // Cảnh báo sớm nếu sau 1.5s trình duyệt vẫn báo "đang nói" nhưng không thực sự phát ra tiếng
+  // (thường gặp khi điện thoại đang ở chế độ im lặng/công tắc rung).
+  setTimeout(() => {
+    if(ttsDangDoc && !window.speechSynthesis.speaking && !daBaoLoi){
+      toast('Không nghe thấy tiếng? Em kiểm tra loa hoặc công tắc im lặng trên điện thoại nhé.');
+    }
+  }, 1500);
+  // Vá lỗi Chrome/Edge trên máy tính tự ngắt giọng đọc giữa chừng với câu quá dài: giữ nhịp bằng pause/resume.
   ttsKeepAliveTimer = setInterval(() => {
-    if(!window.speechSynthesis.speaking){ clearInterval(ttsKeepAliveTimer); return; }
+    if(!window.speechSynthesis.speaking){ return; }
     window.speechSynthesis.pause();
     window.speechSynthesis.resume();
   }, 10000);
