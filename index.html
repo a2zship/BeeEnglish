@@ -386,10 +386,26 @@ function noiTo(text){
   if(!('speechSynthesis' in window)){ toast('Trình duyệt không hỗ trợ đọc to. Em hãy tự đọc văn bản nhé!'); return; }
   window.speechSynthesis.cancel();
   clearInterval(ttsKeepAliveTimer);
-  // Chia nhỏ theo câu và đọc TUẦN TỰ (chờ onend mới đọc câu tiếp) thay vì gọi speak() liên tiếp:
-  // Safari/Chrome trên điện thoại thường chỉ phát câu đầu tiên rồi im lặng nếu gọi speak() nhiều lần
-  // dồn dập — đọc tuần tự qua onend là cách hoạt động ổn định trên cả máy tính lẫn điện thoại.
-  const cauArr = (String(text).match(/[^.!?]+[.!?]*/g) || [text]).map(c => c.trim()).filter(Boolean);
+  // Chỉ chia nhỏ văn bản khi thật sự dài (ước lượng phát ra gần/quá 15 giây — ngưỡng gây lỗi tự ngắt
+  // ở một số trình duyệt). Mỗi lần chuyển sang utterance mới đều có độ trễ khởi động nhỏ trên điện thoại,
+  // nên gộp nhiều câu ngắn thành 1 cụm thay vì tách rời từng câu để hạn chế tối đa số lần "ngắt quãng".
+  // Đọc TUẦN TỰ (chờ onend mới phát cụm tiếp theo) thay vì gọi speak() dồn dập — Safari/Chrome trên
+  // điện thoại thường chỉ phát cụm đầu tiên rồi im lặng nếu gọi speak() nhiều lần liên tục.
+  const NGUONG_KY_TU = 170;
+  const vanBanDay = String(text).trim();
+  let cauArr;
+  if(vanBanDay.length <= NGUONG_KY_TU){
+    cauArr = [vanBanDay];
+  } else {
+    const cauRieng = (vanBanDay.match(/[^.!?]+[.!?]*/g) || [vanBanDay]).map(c => c.trim()).filter(Boolean);
+    cauArr = [];
+    let cum = '';
+    cauRieng.forEach(c => {
+      if(cum && (cum + ' ' + c).length > NGUONG_KY_TU){ cauArr.push(cum); cum = c; }
+      else { cum = cum ? cum + ' ' + c : c; }
+    });
+    if(cum) cauArr.push(cum);
+  }
   const giong = chonGiongNoiTot();
   ttsDangDoc = true;
   let i = 0;
