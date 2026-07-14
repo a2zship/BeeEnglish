@@ -1,17 +1,21 @@
 # Ứng dụng Học Tiếng Anh 4 Kỹ Năng — bản MVP thử nghiệm
 
-Ứng dụng web nội bộ cho học viên lớp 1–9 luyện 4 kỹ năng Nghe, Nói, Đọc, Viết. Dùng ngay bằng cách **mở file bằng trình duyệt** (double-click `hoctienganh.html`), không cần cài đặt, không cần internet (trừ biểu đồ điểm kiểm tra tuần).
+Ứng dụng web cho học viên lớp 1–9 luyện 4 kỹ năng Nghe, Nói, Đọc, Viết.
+
+**Học viên dùng trực tiếp trên máy/điện thoại riêng của mình**: mở https://a2zship.github.io/BeeEnglish/ bằng trình duyệt — không cần cài đặt, không cần tải file gì cả. Mỗi học viên tự tạo hồ sơ trên máy của mình, dữ liệu chỉ lưu ở máy đó (xem mục Giới hạn bên dưới). Site tự deploy qua GitHub Actions mỗi khi Sếp/em push nhánh `main` (repo `a2zship/BeeEnglish`).
+
+Cũng có thể dùng offline: double-click `index.html` để mở trực tiếp bằng trình duyệt, không cần internet (trừ biểu đồ điểm kiểm tra tuần).
 
 ## Nội dung
 
 | File | Công dụng |
 |---|---|
-| `hoctienganh.html` | Toàn bộ ứng dụng: hồ sơ học viên, khảo sát đầu vào, 4 kỹ năng, tiến độ, kiểm tra tuần |
-| `data/noidung.js` | Dữ liệu bài học và câu hỏi — sửa/thêm bài ở đây, không cần đụng vào `hoctienganh.html` |
+| `index.html` | Toàn bộ ứng dụng: hồ sơ học viên, khảo sát đầu vào, 4 kỹ năng, tiến độ, kiểm tra tuần |
+| `data/noidung.js` | Dữ liệu bài học và câu hỏi — sửa/thêm bài ở đây, không cần đụng vào `index.html` |
 
 ## Cách dùng
 
-1. Mở `hoctienganh.html` bằng trình duyệt (Chrome/Edge khuyến nghị, để dùng được tính năng đọc to và ghi âm).
+1. Mở https://a2zship.github.io/BeeEnglish/ (hoặc double-click `index.html` nếu dùng offline).
 2. Lần đầu: bấm **"+ Thêm học viên mới"**, nhập họ tên + lớp (có thể đặt mã PIN 4 số nếu nhiều anh chị em dùng chung máy).
 3. Làm **Khảo sát đầu vào** (bắt buộc lần đầu) → hệ thống đề xuất cấp độ: Cambridge Primary Giai đoạn 1–3 (lớp 1–3), Giai đoạn 4–6 (lớp 4–6), hoặc Cambridge Lower Secondary Giai đoạn 7–9 (lớp 7–9).
 4. Vào **Trang chủ** để xem tiến độ, streak học liên tục, và bài học tiếp theo.
@@ -54,11 +58,12 @@ Cấp độ trong app được tổ chức theo cấu trúc chính thức của 
 
 ## Cách thêm bài học mới (cách khác: sửa trực tiếp code)
 
-Ngoài màn hình "Quản lý nội dung học" ở trên, vẫn có thể mở `data/noidung.js` và thêm object mới vào đúng mảng trong `NOIDUNG.baiHoc.<capDo>.<kyNang>` (capDo: `khoiDong`/`nenTang`/`nangCao`; kyNang: `nghe`/`noi`/`doc`/`viet`), theo đúng cấu trúc các bài có sẵn — nội dung thêm kiểu này sẽ hiển thị là "Có sẵn" cho mọi máy dùng chung file (khác với nội dung thêm qua giao diện, chỉ lưu trên máy đó). Muốn thêm câu hỏi vào Khảo sát đầu vào hoặc Kiểm tra tuần thì sửa `NOIDUNG.khaoSat` hoặc `NOIDUNG.kiemTraTuan`. Không cần sửa gì trong `hoctienganh.html`.
+Ngoài màn hình "Quản lý nội dung học" ở trên, vẫn có thể mở `data/noidung.js` và thêm object mới vào đúng mảng trong `NOIDUNG.baiHoc.<capDo>.<kyNang>` (capDo: `khoiDong`/`nenTang`/`nangCao`; kyNang: `nghe`/`noi`/`doc`/`viet`), theo đúng cấu trúc các bài có sẵn — nội dung thêm kiểu này sẽ hiển thị là "Có sẵn" cho **tất cả học viên trên mọi máy** một khi đã push lên GitHub (khác với nội dung thêm qua giao diện "Quản lý nội dung học", chỉ lưu trên máy/trình duyệt đó). Muốn thêm câu hỏi vào Khảo sát đầu vào hoặc Kiểm tra tuần thì sửa `NOIDUNG.khaoSat` hoặc `NOIDUNG.kiemTraTuan`. Không cần sửa gì trong `index.html`. Sau khi sửa `data/noidung.js`, push lên nhánh `main` của repo `a2zship/BeeEnglish` — site sẽ tự cập nhật sau khoảng 1 phút (không cần học viên làm gì thêm).
 
 ## Giới hạn quan trọng (MVP)
 
-- **Dữ liệu lưu tại trình duyệt (localStorage)** trên máy đang mở file — mỗi học viên chỉ dùng được trên đúng máy/trình duyệt đã tạo hồ sơ, không tự đồng bộ nhiều thiết bị. Nếu xoá cache/lịch sử trình duyệt, dữ liệu có thể mất — nên xuất JSON sao lưu định kỳ ở tab Hồ sơ.
+- **Dữ liệu lưu tại trình duyệt (localStorage)** trên máy đang mở app — mỗi học viên chỉ dùng được trên đúng máy/trình duyệt đã tạo hồ sơ, không tự đồng bộ nhiều thiết bị (kể cả khi dùng chung 1 link online). Nếu học viên đổi sang máy khác, tiến độ không tự chuyển theo trừ khi Sếp/em xuất-nhập JSON thủ công. Nếu xoá cache/lịch sử trình duyệt, dữ liệu có thể mất — nên xuất JSON sao lưu định kỳ ở tab Hồ sơ. Link app (https://a2zship.github.io/BeeEnglish/) là link công khai, ai có link cũng mở được, nhưng dữ liệu học tập của từng em vẫn chỉ nằm trên máy em đó, không ai xem được của ai.
+- Nội dung tự thêm qua màn "Quản lý nội dung học" (form/JSON) chỉ lưu trên máy/trình duyệt đang thêm — muốn áp dụng cho mọi học viên trên mọi máy, cần sửa `data/noidung.js` rồi push lên GitHub (xem mục "Cách thêm bài học mới" ở trên).
 - Mã PIN chỉ để phân biệt hồ sơ giữa các anh chị em dùng chung máy, **không phải bảo mật thật** — không dùng cho dữ liệu nhạy cảm.
 - Kỹ năng Nói không chấm điểm phát âm tự động (cần trình duyệt hỗ trợ micro + Web Speech API; nếu trình duyệt không hỗ trợ, học viên vẫn có thể tự đọc to và đánh dấu hoàn thành).
 - Biểu đồ điểm kiểm tra tuần cần internet để tải Chart.js; nếu offline, biểu đồ tự chuyển sang bảng số liệu, mọi tính năng khác vẫn hoạt động bình thường.
