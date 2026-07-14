@@ -47,6 +47,8 @@ Cấp độ trong app được tổ chức theo cấu trúc chính thức của 
 | Giai đoạn 4–6 | Lớp 4–6 | Cambridge Primary (Stage 4–6) · hướng tới Cambridge YLE **Movers/Flyers** |
 | Giai đoạn 7–9 | Lớp 7–9 | Cambridge Lower Secondary (Stage 7–9) · hướng tới **KET/PET for Schools** |
 
+**Nội dung bài học bám theo từng Stage (1–9) trong khung Cambridge**: mỗi Stage có đúng 1 bài/kỹ năng (36 bài tổng), gắn với 1 trọng tâm ngữ pháp phù hợp tiến trình CEFR mà Cambridge công bố công khai (Stage 1 ≈ Pre-A1 → Stage 9 ≈ B1) — ví dụ Stage 1: "This is.../I like...", Stage 4: quá khứ đơn, Stage 7: câu bị động + điều kiện loại 1, Stage 9: tổng hợp thì + viết luận ý kiến. Khung Cambridge Primary/Lower Secondary ESL không kèm danh mục chủ đề bắt buộc (chủ đề do người dạy tự chọn), nên chủ đề bài học là tự chọn phù hợp lứa tuổi, còn tiến trình ngữ pháp bám theo đúng thứ tự Stage. Khảo sát đầu vào (18 câu) và ngân hàng Kiểm tra tuần (16 câu/cấp độ) cũng được rải đều theo 9 Stage này.
+
 **Quan trọng:** đây là khung trình độ tham chiếu do em tự xây dựng dựa trên cấu trúc/chủ đề công khai của Cambridge, **không phải giáo trình hay bài thi chính thức của Cambridge Assessment English / Cambridge University Press**, và app này không có liên kết hay được Cambridge chứng nhận. Toàn bộ bài học, đoạn văn, câu hỏi là nội dung tự soạn — không sao chép từ sách giáo khoa Cambridge có bản quyền (Kid's Box, Prepare...). Nếu Sếp muốn bám sát đúng thứ tự chủ đề của một bộ sách Cambridge cụ thể đang dùng ở trung tâm, cần cung cấp thêm để điều chỉnh nội dung mẫu cho khớp.
 
 ## Cách hoạt động của từng kỹ năng
@@ -67,7 +69,8 @@ Ngoài màn hình "Quản lý nội dung học" ở trên, vẫn có thể mở 
 - Mã PIN chỉ để phân biệt hồ sơ giữa các anh chị em dùng chung máy, **không phải bảo mật thật** — không dùng cho dữ liệu nhạy cảm.
 - Kỹ năng Nói không chấm điểm phát âm tự động (cần trình duyệt hỗ trợ micro + Web Speech API; nếu trình duyệt không hỗ trợ, học viên vẫn có thể tự đọc to và đánh dấu hoàn thành).
 - Biểu đồ điểm kiểm tra tuần cần internet để tải Chart.js; nếu offline, biểu đồ tự chuyển sang bảng số liệu, mọi tính năng khác vẫn hoạt động bình thường.
-- Nội dung mẫu hiện có 24 bài học (2 bài/kỹ năng × 3 cấp độ) — đủ để dùng thật và demo quy trình, cần bổ sung thêm để dùng lâu dài.
+- Nội dung mẫu hiện có 36 bài học (1 bài/kỹ năng × 9 Stage Cambridge) — đủ để dùng thật và demo quy trình, cần bổ sung thêm để dùng lâu dài.
+- Kỹ năng Nghe dùng giọng đọc trình duyệt (TTS) — app tự chia văn bản dài thành từng câu và giữ nhịp đọc để tránh lỗi khựng/ngắt giữa chừng thường gặp ở một số trình duyệt với đoạn văn dài; chất lượng giọng đọc vẫn phụ thuộc giọng có sẵn trên máy/trình duyệt (Chrome/Edge thường có giọng tự nhiên hơn Firefox).
 - Không thay thế giáo viên hay trung tâm tiếng Anh chính thức — là công cụ hỗ trợ luyện tập thêm tại nhà.
 
 ## Hướng phát triển tiếp theo (nếu Sếp thấy hữu ích sau khi dùng thử)

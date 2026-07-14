@@ -366,12 +366,41 @@ function baiHocCuaCapDo(kyNang){
 }
 
 /* ===== Text-to-Speech ===== */
+let danhSachGiongNoi = [];
+function capNhatDanhSachGiongNoi(){ danhSachGiongNoi = window.speechSynthesis.getVoices(); }
+if('speechSynthesis' in window){
+  capNhatDanhSachGiongNoi();
+  window.speechSynthesis.onvoiceschanged = capNhatDanhSachGiongNoi;
+}
+function chonGiongNoiTot(){
+  const en = danhSachGiongNoi.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  if(en.length === 0) return null;
+  const tuNhien = en.find(v => /google|natural|online|neural/i.test(v.name) && /us|gb/i.test(v.lang));
+  if(tuNhien) return tuNhien;
+  const usVoice = en.find(v => v.lang.toLowerCase() === 'en-us');
+  return usVoice || en[0];
+}
+let ttsKeepAliveTimer = null;
 function noiTo(text){
   if(!('speechSynthesis' in window)){ toast('Trình duyệt không hỗ trợ đọc to. Em hãy tự đọc văn bản nhé!'); return; }
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; u.rate = 0.92;
-  window.speechSynthesis.speak(u);
+  clearInterval(ttsKeepAliveTimer);
+  // Chia nhỏ theo câu để đọc mượt hơn — Chrome có lỗi tự treo/ngắt giọng đọc với 1 câu quá dài (~15s).
+  const cauArr = (String(text).match(/[^.!?]+[.!?]*/g) || [text]).map(c => c.trim()).filter(Boolean);
+  const giong = chonGiongNoiTot();
+  cauArr.forEach((cau, i) => {
+    const u = new SpeechSynthesisUtterance(cau);
+    u.lang = 'en-US'; u.rate = 0.92;
+    if(giong) u.voice = giong;
+    if(i === cauArr.length - 1) u.onend = () => clearInterval(ttsKeepAliveTimer);
+    window.speechSynthesis.speak(u);
+  });
+  // Vá lỗi Chrome/Edge tự ngắt giọng đọc giữa chừng với văn bản dài: giữ luồng chạy bằng pause/resume định kỳ.
+  ttsKeepAliveTimer = setInterval(() => {
+    if(!window.speechSynthesis.speaking){ clearInterval(ttsKeepAliveTimer); return; }
+    window.speechSynthesis.pause();
+    window.speechSynthesis.resume();
+  }, 10000);
 }
 
 /* ===== Ghi âm ===== */
