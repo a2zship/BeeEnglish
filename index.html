@@ -375,8 +375,13 @@ if('speechSynthesis' in window){
 function chonGiongNoiTot(){
   const en = danhSachGiongNoi.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
   if(en.length === 0) return null;
-  const tuNhien = en.find(v => /google|natural|online|neural/i.test(v.name) && /us|gb/i.test(v.lang));
-  if(tuNhien) return tuNhien;
+  // Ưu tiên giọng CÓ SẴN TRÊN MÁY (localService=true, không cần tải qua mạng) để phát ổn định,
+  // nhất là trên điện thoại dùng mạng di động — giọng "network" (Google/Natural/Online) tuy tự nhiên
+  // hơn nhưng cần tải dữ liệu mỗi lần phát nên dễ bị giật/trễ khi mạng yếu.
+  const usLocal = en.find(v => v.localService && v.lang.toLowerCase() === 'en-us');
+  if(usLocal) return usLocal;
+  const enLocal = en.find(v => v.localService);
+  if(enLocal) return enLocal;
   const usVoice = en.find(v => v.lang.toLowerCase() === 'en-us');
   return usVoice || en[0];
 }
