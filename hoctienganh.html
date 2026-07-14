@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học Tiếng Anh 4 Kỹ Năng</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" onerror="window.__chartLoadFailed=true"></script>
+<style>
+  :root{
+    --accent:#E77918; --accent-light:#FBD9B8; --bg:#FFFFFF; --wash:#F2F2F2; --wash2:#EEEEEE; --wash3:#F6F6F6;
+    --header:#16242E; --text:#333333; --text2:#5C5C5C; --text3:#7F7F7F; --border:#E3E3E3;
+    --green:#2E7D32; --green-bg:#E8F5E9; --red:#C62828; --red-bg:#FDECEA;
+    --radius-sm:4px; --radius-lg:10px;
+    --shadow-flat:0px 1px 2px 1px rgba(0,0,0,0.12); --shadow-elevated:0px 5px 25px 0px rgba(0,0,0,0.15);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--wash);padding-bottom:70px;}
+  .an{display:none !important;}
+  button{font-family:inherit;cursor:pointer;}
+  input,select,textarea{font-family:inherit;}
+  h1,h2,h3{margin:0 0 10px;}
+  .container{max-width:900px;margin:0 auto;padding:15px;}
+
+  /* Header */
+  .app-header{background:var(--header);color:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;}
+  .app-header .ten-app{font-weight:600;font-size:17px;}
+  .hoc-vien-chip{display:flex;align-items:center;gap:8px;}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex-shrink:0;}
+  .app-header button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:var(--radius-sm);padding:5px 10px;font-size:12px;}
+
+  /* Tabbar */
+  .tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;z-index:20;box-shadow:0 -1px 4px rgba(0,0,0,.08);}
+  .tabbar button{flex:1;background:none;border:none;padding:8px 2px 6px;font-size:11px;color:var(--text3);display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .tabbar button .icon{font-size:18px;}
+  .tabbar button.active{color:var(--accent);font-weight:600;}
+
+  /* Cards */
+  .card{background:#fff;border-radius:var(--radius-lg);padding:15px;margin-bottom:15px;box-shadow:var(--shadow-flat);}
+  .card.noi-bat{box-shadow:var(--shadow-elevated);border:1px solid var(--accent-light);}
+  .summary-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px;}
+  .summary-card{flex:1;min-width:120px;background:#fff;border-radius:var(--radius-lg);padding:12px 15px;box-shadow:var(--shadow-flat);}
+  .summary-card .so{font-size:24px;font-weight:600;color:var(--accent);}
+  .summary-card .nhan{font-size:12px;color:var(--text3);margin-top:2px;}
+
+  /* Buttons */
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 16px;font-size:14px;font-weight:600;}
+  .btn:hover{opacity:.92;}
+  .btn.phu{background:#fff;color:var(--accent);border:1px solid var(--accent);}
+  .btn.trung-tinh{background:var(--wash2);color:var(--text);}
+  .btn.nho{padding:5px 10px;font-size:12px;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  /* Badges */
+  .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;}
+  .badge.xong{background:var(--green-bg);color:var(--green);}
+  .badge.chuaxong{background:var(--wash2);color:var(--text3);}
+  .badge.capdo{background:var(--accent-light);color:#8a4a0f;}
+
+  /* Profile picker */
+  .man-hinh-chon{min-height:100vh;background:var(--header);display:flex;align-items:center;justify-content:center;padding:20px;}
+  .hop-chon{background:#fff;border-radius:var(--radius-lg);padding:30px 25px;max-width:440px;width:100%;box-shadow:var(--shadow-elevated);}
+  .hop-chon h1{text-align:center;color:var(--header);font-size:22px;}
+  .hop-chon .phu-de{text-align:center;color:var(--text3);font-size:13px;margin-bottom:20px;}
+  .the-hoc-vien{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:var(--radius-lg);padding:10px 12px;margin-bottom:10px;background:var(--wash3);}
+  .the-hoc-vien .avatar{width:42px;height:42px;font-size:17px;}
+  .the-hoc-vien .thong-tin{flex:1;}
+  .the-hoc-vien .thong-tin .ten{font-weight:600;}
+  .the-hoc-vien .thong-tin .lop{font-size:12px;color:var(--text3);}
+  .form-hang{margin-bottom:12px;}
+  .form-hang label{display:block;font-size:13px;color:var(--text2);margin-bottom:4px;font-weight:600;}
+  .form-hang input,.form-hang select,.form-hang textarea{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;}
+  .form-hang textarea{resize:vertical;}
+
+  /* Modal */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:15px;}
+  .modal-box{background:#fff;border-radius:var(--radius-lg);padding:20px;max-width:380px;width:100%;box-shadow:var(--shadow-elevated);}
+
+  /* Tables / lists */
+  .bai-hoc-item{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;background:#fff;cursor:pointer;}
+  .bai-hoc-item:hover{border-color:var(--accent);}
+  .bai-hoc-item .icon-ky-nang{font-size:22px;}
+  .bai-hoc-item .noi-dung{flex:1;}
+  .bai-hoc-item .tieu-de{font-weight:600;}
+  .bai-hoc-item .diem-so{font-size:12px;color:var(--text3);}
+
+  .thanh-tien-do{background:var(--wash2);border-radius:8px;height:8px;overflow:hidden;margin-top:4px;}
+  .thanh-tien-do .fill{background:var(--accent);height:100%;}
+
+  .heatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .heatmap .o{aspect-ratio:1;border-radius:3px;background:var(--wash2);}
+
+  .cau-hoi-box{border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px;margin-bottom:12px;}
+  .cau-hoi-box .hoi{font-weight:600;margin-bottom:8px;}
+  .lua-chon-hang{display:block;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:6px;cursor:pointer;}
+  .lua-chon-hang:hover{border-color:var(--accent);}
+  .lua-chon-hang input{margin-right:8px;}
+  .lua-chon-hang.dung{border-color:var(--green);background:var(--green-bg);}
+  .lua-chon-hang.sai{border-color:var(--red);background:var(--red-bg);}
+
+  .hoi-thoai-dong{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border);}
+  .hoi-thoai-dong:last-child{border-bottom:none;}
+  .hoi-thoai-dong .nguoi{width:26px;height:26px;border-radius:50%;background:var(--header);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .hoi-thoai-dong .cau{flex:1;}
+  .hoi-thoai-dong button{background:none;border:none;font-size:18px;}
+
+  .tu-vung-chip{display:inline-block;background:var(--wash3);border:1px solid var(--border);border-radius:12px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0;}
+
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:8px;}
+  .thongbao{background:var(--accent-light);color:#8a4a0f;border-radius:var(--radius-lg);padding:10px 14px;font-size:13px;margin-bottom:15px;}
+  .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--header);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:60;box-shadow:var(--shadow-elevated);}
+
+  table.bang{width:100%;border-collapse:collapse;font-size:13px;}
+  table.bang th,table.bang td{padding:8px;border-bottom:1px solid var(--border);text-align:left;}
+  @media (max-width:600px){
+    table.bang thead{display:none;}
+    table.bang tr{display:block;border-bottom:2px solid var(--border);padding:6px 0;}
+    table.bang td{display:flex;justify-content:space-between;border-bottom:none;padding:4px 0;}
+    table.bang td::before{content:attr(data-label);font-weight:600;color:var(--text3);}
+  }
+</style>
+</head>
+<body>
+
+<div id="manHinhChonHoSo" class="man-hinh-chon">
+  <div class="hop-chon" id="hopChonNoiDung"></div>
+</div>
+
+<div id="ungDungChinh" class="an">
+  <header class="app-header">
+    <div class="ten-app">📚 Học Tiếng Anh</div>
+    <div class="hoc-vien-chip">
+      <div class="avatar" id="headerAvatar">?</div>
+      <div id="headerTen" style="font-size:13px;"></div>
+      <button onclick="doiHoSo()">Đổi hồ sơ</button>
+    </div>
+  </header>
+
+  <main class="container" id="noiDungChinh"></main>
+
+  <nav class="tabbar">
+    <button data-tab="trangchu" onclick="chonTab('trangchu')"><span class="icon">🏠</span>Trang chủ</button>
+    <button data-tab="nghe" onclick="chonTab('nghe')"><span class="icon">🎧</span>Nghe</button>
+    <button data-tab="noi" onclick="chonTab('noi')"><span class="icon">🗣️</span>Nói</button>
+    <button data-tab="doc" onclick="chonTab('doc')"><span class="icon">📖</span>Đọc</button>
+    <button data-tab="viet" onclick="chonTab('viet')"><span class="icon">✍️</span>Viết</button>
+    <button data-tab="kiemtra" onclick="chonTab('kiemtra')"><span class="icon">📝</span>K.tra tuần</button>
+    <button data-tab="hoso" onclick="chonTab('hoso')"><span class="icon">👤</span>Hồ sơ</button>
+  </nav>
+</div>
+
+<div id="manHinhQuanLy" class="an">
+  <header class="app-header">
+    <div class="ten-app">⚙️ Quản lý nội dung học</div>
+    <button onclick="dongQuanLyNoiDung()">← Quay lại</button>
+  </header>
+  <main class="container" id="noiDungQuanLy"></main>
+</div>
+
+<div id="modalOverlay" class="modal-backdrop an"></div>
+<div id="toastEl" class="toast an"></div>
+
+<script src="data/noidung.js"></script>
+<script>
+/* ===== Hằng số & lưu trữ ===== */
+const K_STUDENTS = 'hocanh_students_v1';
+const K_ACTIVE = 'hocanh_activeStudentId_v1';
+const kKhaoSat = id => `hocanh_khaosat_${id}_v1`;
+const kBaiHoc = id => `hocanh_baihoc_${id}_v1`;
+const kTienDo = id => `hocanh_tiendo_${id}_v1`;
+const kKiemTraTuan = id => `hocanh_kiemtratuan_${id}_v1`;
+const K_TUYCHINH = 'hocanh_noidung_tuychinh_v1';
+
+function loc(key, fallback){ try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }catch(e){ return fallback; } }
+function locSet(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+/* ===== Nội dung tự thêm (áp dụng chung cho mọi học viên trên máy này) ===== */
+function tuyChinhMacDinh(){
+  return {
+    baiHoc: { khoiDong:{nghe:[],noi:[],doc:[],viet:[]}, nenTang:{nghe:[],noi:[],doc:[],viet:[]}, nangCao:{nghe:[],noi:[],doc:[],viet:[]} },
+    khaoSat: [],
+    kiemTraTuan: { khoiDong: [], nenTang: [], nangCao: [] }
+  };
+}
+function tuyChinh(){
+  const mac = tuyChinhMacDinh();
+  const d = loc(K_TUYCHINH, null);
+  if(!d) return mac;
+  return {
+    baiHoc: Object.assign(mac.baiHoc, d.baiHoc || {}),
+    khaoSat: d.khaoSat || [],
+    kiemTraTuan: Object.assign(mac.kiemTraTuan, d.kiemTraTuan || {})
+  };
+}
+function luuTuyChinh(d){ locSet(K_TUYCHINH, d); }
+function themBaiHocMoi(capDo, kyNang, baiHoc){
+  const d = tuyChinh(); baiHoc.id = 'tc-' + uid();
+  d.baiHoc[capDo][kyNang].push(baiHoc); luuTuyChinh(d);
+}
+function xoaBaiHocTuyChinh(capDo, kyNang, id){
+  const d = tuyChinh(); d.baiHoc[capDo][kyNang] = d.baiHoc[capDo][kyNang].filter(b=>b.id!==id); luuTuyChinh(d);
+}
+function themKhaoSatMoi(cauHoi){
+  const d = tuyChinh(); cauHoi.id = 'tc-' + uid();
+  d.khaoSat.push(cauHoi); luuTuyChinh(d);
+}
+function xoaKhaoSatTuyChinh(id){
+  const d = tuyChinh(); d.khaoSat = d.khaoSat.filter(q=>q.id!==id); luuTuyChinh(d);
+}
+function themKiemTraTuanMoi(capDo, cauHoi){
+  const d = tuyChinh(); cauHoi.id = 'tc-' + uid();
+  d.kiemTraTuan[capDo].push(cauHoi); luuTuyChinh(d);
+}
+function xoaKiemTraTuanTuyChinh(capDo, id){
+  const d = tuyChinh(); d.kiemTraTuan[capDo] = d.kiemTraTuan[capDo].filter(q=>q.id!==id); luuTuyChinh(d);
+}
+function khaoSatDayDu(){ return NOIDUNG.khaoSat.concat(tuyChinh().khaoSat); }
+function nganHangKiemTraTuan(capDo){ return (NOIDUNG.kiemTraTuan[capDo]||[]).concat(tuyChinh().kiemTraTuan[capDo]||[]); }
+
+/* ===== Tiện ích ===== */
+function uid(){ return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function fmtDate(d){ const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
+function todayStr(){ return fmtDate(new Date()); }
+function escapeHtml(str){ return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function demTu(s){ return (String(s||'').trim().match(/\S+/g) || []).length; }
+function isoWeekString(d){
+  const date = new Date(d.getTime()); date.setHours(0,0,0,0);
+  date.setDate(date.getDate() + 3 - (date.getDay() + 6) % 7);
+  const week1 = new Date(date.getFullYear(), 0, 4);
+  const weekNo = 1 + Math.round(((date - week1) / 86400000 - 3 + (week1.getDay() + 6) % 7) / 7);
+  return date.getFullYear() + '-W' + String(weekNo).padStart(2, '0');
+}
+function toast(msg){
+  const el = document.getElementById('toastEl');
+  el.textContent = msg; el.classList.remove('an');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>el.classList.add('an'), 2200);
+}
+function dongModal(){ document.getElementById('modalOverlay').classList.add('an'); document.getElementById('modalOverlay').innerHTML=''; }
+function moModal(html){ const m=document.getElementById('modalOverlay'); m.innerHTML = `<div class="modal-box">${html}</div>`; m.classList.remove('an'); }
+
+const TEN_KY_NANG = {nghe:'Nghe', noi:'Nói', doc:'Đọc', viet:'Viết'};
+const ICON_KY_NANG = {nghe:'🎧', noi:'🗣️', doc:'📖', viet:'✍️'};
+
+/* ===== Học viên ===== */
+function dsHocVien(){ return loc(K_STUDENTS, []); }
+function luuDsHocVien(ds){ locSet(K_STUDENTS, ds); }
+function idHienTai(){ return localStorage.getItem(K_ACTIVE) || null; }
+function datHocVienHienTai(id){ localStorage.setItem(K_ACTIVE, id); }
+function hocSinh(){ const id = idHienTai(); if(!id) return null; return dsHocVien().find(s => s.id === id) || null; }
+function capDoTuLop(lop){ if(lop<=3) return 'khoiDong'; if(lop<=6) return 'nenTang'; return 'nangCao'; }
+function tenCapDo(capDo){ const c = NOIDUNG.capDo.find(x=>x.id===capDo); return c ? c.ten + ' (' + c.khoiLop + ')' : capDo; }
+function mucTieuCapDo(capDo){ const c = NOIDUNG.capDo.find(x=>x.id===capDo); return c ? c.mucTieu : ''; }
+
+function taoHocVien(hoTen, lop, pin){
+  const hv = { id: uid(), hoTen: hoTen.trim(), lop: Number(lop), capDo: capDoTuLop(Number(lop)), ngayTao: todayStr(), pin: pin ? pin.trim() : null };
+  const ds = dsHocVien(); ds.push(hv); luuDsHocVien(ds);
+  datHocVienHienTai(hv.id);
+  render();
+}
+
+function chonHocVien(id){
+  const hv = dsHocVien().find(s=>s.id===id);
+  if(!hv) return;
+  if(hv.pin){
+    moModal(`
+      <h3>Nhập mã PIN</h3>
+      <p style="color:var(--text3);font-size:13px;">Hồ sơ của <b>${escapeHtml(hv.hoTen)}</b> có mã PIN bảo vệ.</p>
+      <div class="form-hang"><input type="password" inputmode="numeric" maxlength="4" id="inputPin" placeholder="****"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn trung-tinh" onclick="dongModal()">Huỷ</button>
+        <button class="btn" onclick="xacNhanPin('${id}')">Xác nhận</button>
+      </div>
+    `);
+  } else {
+    datHocVienHienTai(id); render();
+  }
+}
+function xacNhanPin(id){
+  const hv = dsHocVien().find(s=>s.id===id);
+  const val = document.getElementById('inputPin').value.trim();
+  if(val === hv.pin){ dongModal(); datHocVienHienTai(id); render(); }
+  else { toast('Mã PIN không đúng'); }
+}
+function doiHoSo(){ localStorage.removeItem(K_ACTIVE); render(); }
+
+function xoaHocVien(id){
+  moModal(`
+    <h3>Xoá hồ sơ học viên?</h3>
+    <p style="color:var(--text3);font-size:13px;">Toàn bộ tiến độ, bài làm và lịch sử kiểm tra của học viên này sẽ bị xoá khỏi máy này. Không thể hoàn tác.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn trung-tinh" onclick="dongModal()">Huỷ</button>
+      <button class="btn" style="background:var(--red)" onclick="xacNhanXoaHocVien('${id}')">Xoá</button>
+    </div>
+  `);
+}
+function xacNhanXoaHocVien(id){
+  luuDsHocVien(dsHocVien().filter(s=>s.id!==id));
+  [kKhaoSat, kBaiHoc, kTienDo, kKiemTraTuan].forEach(fn => localStorage.removeItem(fn(id)));
+  if(idHienTai()===id) localStorage.removeItem(K_ACTIVE);
+  dongModal(); render();
+}
+
+/* ===== Tiến độ / streak / heatmap ===== */
+function ghiTienDo(kyNang, diem){
+  const id = idHienTai();
+  const list = loc(kTienDo(id), []);
+  list.push({ ngay: todayStr(), kyNang, diem });
+  locSet(kTienDo(id), list);
+}
+function tinhStreak(){
+  const id = idHienTai();
+  const ngayHoc = new Set(loc(kTienDo(id), []).map(x=>x.ngay));
+  let d = new Date();
+  if(!ngayHoc.has(fmtDate(d))) d.setDate(d.getDate()-1);
+  let streak = 0;
+  while(ngayHoc.has(fmtDate(d))){ streak++; d.setDate(d.getDate()-1); }
+  return streak;
+}
+function tinhSoNgayHocTuanNay(){
+  const id = idHienTai();
+  const ngayHoc = new Set(loc(kTienDo(id), []).map(x=>x.ngay));
+  const now = new Date();
+  const thu2 = new Date(now); thu2.setDate(now.getDate() - ((now.getDay()+6)%7));
+  let dem = 0;
+  for(let i=0;i<7;i++){ const d = new Date(thu2); d.setDate(thu2.getDate()+i); if(ngayHoc.has(fmtDate(d))) dem++; }
+  return dem;
+}
+function tongDiemXP(){
+  const id = idHienTai();
+  return loc(kTienDo(id), []).reduce((s,x)=>s + (x.diem||0), 0);
+}
+function renderHeatmap(){
+  const id = idHienTai();
+  const list = loc(kTienDo(id), []);
+  const dem = {};
+  list.forEach(x => dem[x.ngay] = (dem[x.ngay]||0) + 1);
+  let html = '';
+  const ngayArr = [];
+  for(let i=34;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); ngayArr.push(fmtDate(d)); }
+  ngayArr.forEach(ngay => {
+    const c = dem[ngay] || 0;
+    const bg = c===0 ? 'var(--wash2)' : (c<3 ? 'var(--accent-light)' : 'var(--accent)');
+    html += `<div class="o" style="background:${bg}" title="${ngay}: ${c} hoạt động"></div>`;
+  });
+  return html;
+}
+
+/* ===== Bài học đã hoàn thành ===== */
+function dsBaiHocHoanThanh(){ return loc(kBaiHoc(idHienTai()), []); }
+function baiHocDaXong(lessonId){ return dsBaiHocHoanThanh().find(x=>x.lessonId===lessonId); }
+function danhDauHoanThanh(lessonId, kyNang, diem, extra){
+  const id = idHienTai();
+  const list = loc(kBaiHoc(id), []);
+  const idx = list.findIndex(x=>x.lessonId===lessonId);
+  const rec = Object.assign({ lessonId, kyNang, ngayHoanThanh: todayStr(), diem: diem ?? null }, extra || {});
+  if(idx>=0) list[idx] = rec; else list.push(rec);
+  locSet(kBaiHoc(id), list);
+  ghiTienDo(kyNang, diem ?? 1);
+}
+function baiHocCuaCapDo(kyNang){
+  const hv = hocSinh();
+  const goc = (NOIDUNG.baiHoc[hv.capDo] && NOIDUNG.baiHoc[hv.capDo][kyNang]) || [];
+  const them = (tuyChinh().baiHoc[hv.capDo] && tuyChinh().baiHoc[hv.capDo][kyNang]) || [];
+  return goc.concat(them);
+}
+
+/* ===== Text-to-Speech ===== */
+function noiTo(text){
+  if(!('speechSynthesis' in window)){ toast('Trình duyệt không hỗ trợ đọc to. Em hãy tự đọc văn bản nhé!'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+/* ===== Ghi âm ===== */
+let ghiAmState = { recorder:null, chunks:[], stream:null };
+async function batDauGhiAm(){
+  if(!navigator.mediaDevices || !window.MediaRecorder){
+    toast('Trình duyệt không hỗ trợ ghi âm. Em có thể tự đọc to và đánh dấu đã luyện tập.'); return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    ghiAmState.stream = stream; ghiAmState.chunks = [];
+    const rec = new MediaRecorder(stream);
+    ghiAmState.recorder = rec;
+    rec.ondataavailable = e => ghiAmState.chunks.push(e.data);
+    rec.onstop = () => {
+      const blob = new Blob(ghiAmState.chunks, { type:'audio/webm' });
+      const url = URL.createObjectURL(blob);
+      const audioEl = document.getElementById('phatLaiGhiAm');
+      if(audioEl){ audioEl.src = url; audioEl.classList.remove('an'); }
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    rec.start();
+    const btn = document.getElementById('nutGhiAm');
+    if(btn){ btn.textContent = '⏹ Dừng ghi âm'; btn.onclick = dungGhiAm; }
+  }catch(err){
+    toast('Không thể truy cập micro. Em có thể tự đọc to và đánh dấu đã luyện tập.');
+  }
+}
+function dungGhiAm(){
+  if(ghiAmState.recorder && ghiAmState.recorder.state !== 'inactive') ghiAmState.recorder.stop();
+  const btn = document.getElementById('nutGhiAm');
+  if(btn){ btn.textContent = '🎙 Ghi âm'; btn.onclick = batDauGhiAm; }
+}
+
+/* ===== Trạng thái điều hướng ===== */
+let state = { tab: 'trangchu', laiKhaoSat: false, chiTiet: null };
+
+function chonTab(tab){ state.tab = tab; state.chiTiet = null; render(); window.scrollTo(0,0); }
+
+/* ===== Khảo sát đầu vào ===== */
+function tinhCapDoDeXuat(diem, diemToiDa){
+  const ty = diemToiDa ? diem / diemToiDa : 0;
+  if(ty < 0.34) return 'khoiDong'; if(ty < 0.67) return 'nenTang'; return 'nangCao';
+}
+
+function renderKhaoSat(){
+  const ds = khaoSatDayDu();
+  let html = `<h2>📋 Khảo sát đầu vào</h2><p style="color:var(--text3);font-size:13px;">Trả lời ${ds.length} câu hỏi để hệ thống đề xuất cấp độ học phù hợp cho em.</p>`;
+  ds.forEach((q, i) => {
+    html += `<div class="cau-hoi-box"><div class="hoi">Câu ${i+1}. ${escapeHtml(q.hoi)}</div>`;
+    q.luaChon.forEach((lc, j) => {
+      html += `<label class="lua-chon-hang"><input type="radio" name="ks_${i}" value="${j}"> ${escapeHtml(lc)}</label>`;
+    });
+    html += `</div>`;
+  });
+  html += `<button class="btn" onclick="nopKhaoSat()">Nộp bài khảo sát</button>`;
+  document.getElementById('noiDungChinh').innerHTML = `<div class="card">${html}</div>`;
+}
+function nopKhaoSat(){
+  const ds = khaoSatDayDu();
+  const diemToiDa = ds.reduce((s,q)=>s+q.mucDo, 0);
+  let diem = 0; const cauTraLoi = []; let chuaTraLoi = 0;
+  ds.forEach((q, i) => {
+    const chosen = document.querySelector(`input[name="ks_${i}"]:checked`);
+    if(!chosen){ chuaTraLoi++; cauTraLoi.push(null); return; }
+    const val = Number(chosen.value);
+    cauTraLoi.push(val);
+    if(val === q.dapAnDung) diem += q.mucDo;
+  });
+  if(chuaTraLoi > 0){ toast(`Em còn ${chuaTraLoi} câu chưa trả lời`); return; }
+  const capDoDeXuat = tinhCapDoDeXuat(diem, diemToiDa);
+  const id = idHienTai();
+  locSet(kKhaoSat(id), { ngayLam: todayStr(), diem, diemToiDa, capDoDeXuat, cauTraLoi });
+  const dsHv = dsHocVien(); const idx = dsHv.findIndex(s=>s.id===id);
+  if(idx>=0){ dsHv[idx].capDo = capDoDeXuat; luuDsHocVien(dsHv); }
+  ghiTienDo('khaosat', 1);
+  state.laiKhaoSat = false; state.tab = 'trangchu';
+  document.getElementById('noiDungChinh').innerHTML = `
+    <div class="card" style="text-align:center;">
+      <h2>🎉 Hoàn thành khảo sát!</h2>
+      <p>Điểm khảo sát: <b>${diem}/${diemToiDa}</b></p>
+      <p>Cấp độ đề xuất cho em là:</p>
+      <div class="badge capdo" style="font-size:16px;padding:8px 16px;">${tenCapDo(capDoDeXuat)}</div>
+      <p style="color:var(--text3);font-size:13px;margin-top:8px;">${escapeHtml(mucTieuCapDo(capDoDeXuat))}</p>
+      <div style="margin-top:20px;"><button class="btn" onclick="chonTab('trangchu')">Vào Trang chủ</button></div>
+    </div>`;
+  document.getElementById('ungDungChinh').classList.remove('an');
+  document.getElementById('manHinhChonHoSo').classList.add('an');
+  capNhatHeaderTabbar();
+}
+
+/* ===== Trang chủ ===== */
+function renderTrangChu(){
+  const hv = hocSinh();
+  const streak = tinhStreak();
+  const soNgayTuan = tinhSoNgayHocTuanNay();
+  const xp = tongDiemXP();
+  const daLamKT = daLamKiemTraTuanNay();
+
+  let html = `<div class="summary-row">
+    <div class="summary-card"><div class="so">🔥 ${streak}</div><div class="nhan">ngày liên tiếp</div></div>
+    <div class="summary-card"><div class="so">${soNgayTuan}/7</div><div class="nhan">ngày học tuần này</div></div>
+    <div class="summary-card"><div class="so">⭐ ${xp}</div><div class="nhan">tổng điểm tích luỹ</div></div>
+  </div>`;
+
+  if(!daLamKT){
+    html += `<div class="thongbao">📝 Em chưa làm bài Kiểm tra tuần này. <a href="#" onclick="chonTab('kiemtra');return false;" style="color:#8a4a0f;font-weight:600;">Làm ngay</a></div>`;
+  }
+
+  html += `<div class="card"><h3>Lịch học 35 ngày gần đây</h3><div class="heatmap">${renderHeatmap()}</div></div>`;
+
+  html += `<div class="card"><h3>Tiến độ theo kỹ năng · ${tenCapDo(hv.capDo)}</h3><p style="color:var(--text3);font-size:12px;margin-top:-6px;">${escapeHtml(mucTieuCapDo(hv.capDo))}</p>`;
+  ['nghe','noi','doc','viet'].forEach(kn => {
+    const total = baiHocCuaCapDo(kn).length;
+    const done = dsBaiHocHoanThanh().filter(x=>x.kyNang===kn && baiHocCuaCapDo(kn).find(b=>b.id===x.lessonId)).length;
+    const pct = total ? Math.round(done/total*100) : 0;
+    html += `<div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;"><span>${ICON_KY_NANG[kn]} ${TEN_KY_NANG[kn]}</span><span>${done}/${total} bài</span></div>
+      <div class="thanh-tien-do"><div class="fill" style="width:${pct}%"></div></div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="card"><h3>Bài học tiếp theo</h3>`;
+  ['nghe','noi','doc','viet'].forEach(kn => {
+    const list = baiHocCuaCapDo(kn);
+    const next = list.find(b => !baiHocDaXong(b.id));
+    if(next){
+      html += `<div class="bai-hoc-item" onclick="chonTab('${kn}')"><div class="icon-ky-nang">${ICON_KY_NANG[kn]}</div>
+        <div class="noi-dung"><div class="tieu-de">${escapeHtml(next.tieuDe)}</div><div class="diem-so">${TEN_KY_NANG[kn]} · chưa hoàn thành</div></div>
+        <button class="btn nho">Bắt đầu</button></div>`;
+    } else {
+      html += `<div class="bai-hoc-item" style="opacity:.6;"><div class="icon-ky-nang">${ICON_KY_NANG[kn]}</div>
+        <div class="noi-dung"><div class="tieu-de">Đã hoàn thành hết bài ${TEN_KY_NANG[kn]}!</div></div></div>`;
+    }
+  });
+  html += `</div>`;
+
+  document.getElementById('noiDungChinh').innerHTML = html;
+}
+
+/* ===== Danh sách bài học Nghe/Đọc (trắc nghiệm) ===== */
+function renderDsNgheDoc(kyNang){
+  const list = baiHocCuaCapDo(kyNang);
+  let html = `<h2>${ICON_KY_NANG[kyNang]} ${TEN_KY_NANG[kyNang]} · ${tenCapDo(hocSinh().capDo)}</h2>`;
+  if(list.length===0) html += `<p>Chưa có bài học cho cấp độ này.</p>`;
+  list.forEach(b => {
+    const xong = baiHocDaXong(b.id);
+    html += `<div class="bai-hoc-item" onclick="moChiTietNgheDoc('${kyNang}','${b.id}')">
+      <div class="icon-ky-nang">${ICON_KY_NANG[kyNang]}</div>
+      <div class="noi-dung"><div class="tieu-de">${escapeHtml(b.tieuDe)}</div>
+        <div class="diem-so">${xong ? 'Điểm: ' + xong.diem : 'Chưa làm'}</div></div>
+      <span class="badge ${xong ? 'xong' : 'chuaxong'}">${xong ? '✓ Xong' : 'Chưa xong'}</span>
+    </div>`;
+  });
+  document.getElementById('noiDungChinh').innerHTML = html;
+}
+function moChiTietNgheDoc(kyNang, lessonId){ state.chiTiet = { kyNang, lessonId }; render(); window.scrollTo(0,0); }
+function renderChiTietNgheDoc(kyNang, lessonId){
+  const b = baiHocCuaCapDo(kyNang).find(x=>x.id===lessonId);
+  const xong = baiHocDaXong(lessonId);
+  let html = `<button class="btn trung-tinh nho" onclick="chonTab('${kyNang}')">← Quay lại</button>
+    <div class="card" style="margin-top:12px;"><h2>${escapeHtml(b.tieuDe)}</h2>`;
+
+  if(kyNang==='nghe'){
+    html += `<div style="margin-bottom:15px;">
+      <button class="btn" onclick="noiTo(${escapeHtml(JSON.stringify(b.vanBan))})">🔊 Nghe đoạn hội thoại</button>
+      <button class="btn trung-tinh" onclick="document.getElementById('transcriptNghe').classList.toggle('an')">Hiện/ẩn văn bản</button>
+      <p id="transcriptNghe" class="an" style="margin-top:10px;color:var(--text2);">${escapeHtml(b.vanBan)}</p>
+    </div>`;
+  } else {
+    html += `<p style="line-height:1.6;">${escapeHtml(b.doanVan)}</p>`;
+    if(b.tuVung && b.tuVung.length){
+      html += `<div style="margin:10px 0;">`;
+      b.tuVung.forEach(tv => html += `<span class="tu-vung-chip"><b>${escapeHtml(tv.tu)}</b>: ${escapeHtml(tv.nghia)}</span>`);
+      html += `</div>`;
+    }
+  }
+
+  html += `<h3 style="margin-top:15px;">Câu hỏi</h3>`;
+  b.cauHoi.forEach((q, i) => {
+    html += `<div class="cau-hoi-box" id="qbox_${i}"><div class="hoi">${i+1}. ${escapeHtml(q.hoi)}</div>`;
+    q.luaChon.forEach((lc, j) => {
+      let cls = 'lua-chon-hang';
+      const daChon = xong && xong.cauTraLoi && xong.cauTraLoi[i] === j;
+      if(xong){
+        if(j === q.dapAnDung) cls += ' dung';
+        else if(daChon) cls += ' sai';
+      }
+      html += `<label class="${cls}"><input type="radio" name="cauhoi_${i}" value="${j}" ${xong ? 'disabled' : ''} ${daChon ? 'checked' : ''}> ${escapeHtml(lc)}</label>`;
+    });
+    html += `</div>`;
+  });
+
+  if(xong){
+    html += `<div class="thongbao">Em đã hoàn thành bài này với điểm ${xong.diem}/${b.cauHoi.length}.</div>`;
+  } else {
+    html += `<button class="btn" onclick="nopBaiNgheDoc('${kyNang}','${lessonId}')">Nộp bài</button>`;
+  }
+  html += `</div>`;
+  document.getElementById('noiDungChinh').innerHTML = html;
+}
+function nopBaiNgheDoc(kyNang, lessonId){
+  const b = baiHocCuaCapDo(kyNang).find(x=>x.id===lessonId);
+  let dung = 0; let thieu = 0; const cauTraLoi = [];
+  b.cauHoi.forEach((q, i) => {
+    const chosen = document.querySelector(`input[name="cauhoi_${i}"]:checked`);
+    if(!chosen){ thieu++; cauTraLoi.push(null); return; }
+    const val = Number(chosen.value);
+    cauTraLoi.push(val);
+    if(val === q.dapAnDung) dung++;
+  });
+  if(thieu > 0){ toast(`Em còn ${thieu} câu chưa trả lời`); return; }
+  danhDauHoanThanh(lessonId, kyNang, dung, { cauTraLoi });
+  toast(`Đã nộp bài! Điểm: ${dung}/${b.cauHoi.length}`);
+  renderChiTietNgheDoc(kyNang, lessonId);
+}
+
+/* ===== Nói ===== */
+function renderDsNoi(){
+  const list = baiHocCuaCapDo('noi');
+  let html = `<h2>🗣️ Nói · ${tenCapDo(hocSinh().capDo)}</h2>`;
+  list.forEach(b => {
+    const xong = baiHocDaXong(b.id);
+    html += `<div class="bai-hoc-item" onclick="moChiTietNoi('${b.id}')">
+      <div class="icon-ky-nang">🗣️</div>
+      <div class="noi-dung"><div class="tieu-de">${escapeHtml(b.tieuDe)}</div></div>
+      <span class="badge ${xong ? 'xong' : 'chuaxong'}">${xong ? '✓ Xong' : 'Chưa xong'}</span>
+    </div>`;
+  });
+  document.getElementById('noiDungChinh').innerHTML = html;
+}
+function moChiTietNoi(lessonId){ state.chiTiet = { kyNang:'noi', lessonId }; render(); window.scrollTo(0,0); }
+function renderChiTietNoi(lessonId){
+  const b = baiHocCuaCapDo('noi').find(x=>x.id===lessonId);
+  const xong = baiHocDaXong(lessonId);
+  const toanBoCau = b.hoiThoai.map(h=>h.cau).join('. ');
+  let html = `<button class="btn trung-tinh nho" onclick="chonTab('noi')">← Quay lại</button>
+    <div class="card" style="margin-top:12px;">
+    <h2>${escapeHtml(b.tieuDe)}</h2>
+    <button class="btn" onclick="noiTo(${escapeHtml(JSON.stringify(toanBoCau))})">🔊 Nghe cả bài</button>`;
+
+  b.hoiThoai.forEach(h => {
+    html += `<div class="hoi-thoai-dong"><div class="nguoi">${h.nguoiNoi}</div><div class="cau">${escapeHtml(h.cau)}</div>
+      <button onclick="noiTo(${escapeHtml(JSON.stringify(h.cau))})" title="Nghe">🔊</button></div>`;
+  });
+
+  html += `<p style="color:var(--text3);font-size:13px;margin-top:10px;">💡 ${escapeHtml(b.goiY)}</p>`;
+  html += `<div style="margin-top:15px;">
+    <button class="btn phu" id="nutGhiAm" onclick="batDauGhiAm()">🎙 Ghi âm</button>
+    <audio id="phatLaiGhiAm" class="an" controls style="display:block;margin-top:10px;width:100%;"></audio>
+  </div>`;
+
+  if(xong){
+    html += `<div class="thongbao" style="margin-top:15px;">Em đã đánh dấu hoàn thành bài này.</div>`;
+  } else {
+    html += `<button class="btn" style="margin-top:15px;" onclick="hoanThanhNoi('${lessonId}')">✓ Tôi đã luyện tập xong</button>`;
+  }
+  html += `</div>`;
+  document.getElementById('noiDungChinh').innerHTML = html;
+}
+function hoanThanhNoi(lessonId){
+  danhDauHoanThanh(lessonId, 'noi', 1);
+  toast('Đã ghi nhận hoàn thành bài Nói!');
+  renderChiTietNoi(lessonId);
+}
+
+/* ===== Viết ===== */
+function renderDsViet(){
+  const list = baiHocCuaCapDo('viet');
+  let html = `<h2>✍️ Viết · ${tenCapDo(hocSinh().capDo)}</h2>`;
+  list.forEach(b => {
+    const xong = baiHocDaXong(b.id);
+    html += `<div class="bai-hoc-item" onclick="moChiTietViet('${b.id}')">
+      <div class="icon-ky-nang">✍️</div>
+      <div class="noi-dung"><div class="tieu-de">${escapeHtml(b.tieuDe)}</div></div>
+      <span class="badge ${xong ? 'xong' : 'chuaxong'}">${xong ? '✓ Xong' : 'Chưa xong'}</span>
+    </div>`;
+  });
+  document.getElementById('noiDungChinh').innerHTML = html;
+}
+function moChiTietViet(lessonId){ state.chiTiet = { kyNang:'viet', lessonId }; render(); window.scrollTo(0,0); }
+function renderChiTietViet(lessonId){
+  const b = baiHocCuaCapDo('viet').find(x=>x.id===lessonId);
+  const xong = baiHocDaXong(lessonId);
+  let html = `<button class="btn trung-tinh nho" onclick="chonTab('viet')">← Quay lại</button>
+    <div class="card" style="margin-top:12px;">
+    <h2>${escapeHtml(b.tieuDe)}</h2>
+    <p><b>Đề bài:</b> ${escapeHtml(b.deBai)}</p>
+    <p style="color:var(--text3);font-size:13px;">💡 ${escapeHtml(b.goiY)}</p>
+    <div class="form-hang">
+      <textarea id="baiVietInput" rows="6" placeholder="Viết bài của em vào đây..." oninput="capNhatDemTu(${b.soTuMucTieu})">${escapeHtml(xong && xong.noiDungBaiLam ? xong.noiDungBaiLam : '')}</textarea>
+    </div>
+    <div id="demTuHienThi" style="font-size:12px;color:var(--text3);"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" onclick="luuBaiViet('${lessonId}')">💾 Lưu bài làm</button>
+      <button class="btn phu" onclick="document.getElementById('baiMauViet').classList.toggle('an')">Xem bài mẫu</button>
+    </div>
+    <div id="baiMauViet" class="an thongbao" style="margin-top:12px;">${escapeHtml(b.baiMau)}</div>
+    ${xong ? '<div class="thongbao" style="margin-top:12px;">Em đã lưu và hoàn thành bài này. Em có thể sửa và lưu lại bất cứ lúc nào.</div>' : ''}
+    </div>`;
+  document.getElementById('noiDungChinh').innerHTML = html;
+  capNhatDemTu(b.soTuMucTieu);
+}
+function capNhatDemTu(mucTieu){
+  const val = document.getElementById('baiVietInput').value;
+  const so = demTu(val);
+  document.getElementById('demTuHienThi').innerHTML = `Số từ: ${so}/${mucTieu} ${so>=mucTieu ? '✅' : ''}`;
+}
+function luuBaiViet(lessonId){
+  const val = document.getElementById('baiVietInput').value.trim();
+  if(!val){ toast('Em hãy viết bài trước khi lưu nhé'); return; }
+  danhDauHoanThanh(lessonId, 'viet', 1, { noiDungBaiLam: val });
+  toast('Đã lưu bài viết!');
+  renderChiTietViet(lessonId);
+}
+
+/* ===== Kiểm tra tuần ===== */
+function tuanHienTai(){ return isoWeekString(new Date()); }
+function dsKiemTraTuan(){ return loc(kKiemTraTuan(idHienTai()), []); }
+function daLamKiemTraTuanNay(){ return dsKiemTraTuan().find(a => a.tuanISO === tuanHienTai()); }
+
+function renderKiemTraTuan(){
+  const hv = hocSinh();
+  const daLam = daLamKiemTraTuanNay();
+  const lichSu = dsKiemTraTuan().slice().sort((a,b)=>a.tuanISO.localeCompare(b.tuanISO));
+  let html = `<h2>📝 Kiểm tra tuần · ${tenCapDo(hv.capDo)}</h2>`;
+
+  if(daLam){
+    html += `<div class="card"><h3>Tuần ${daLam.tuanISO} — đã hoàn thành</h3>
+      <p>Điểm: <b>${daLam.tongDiem}/${daLam.soCauTong || 10}</b></p>
+      <p>${escapeHtml(daLam.nhanXet)}</p>
+      <div style="font-size:13px;color:var(--text3);">
+        ${Object.entries(daLam.diemTungPhan).map(([k,v])=>`${k}: ${v.dung}/${v.tong}`).join(' · ')}
+      </div>
+    </div>`;
+  } else {
+    html += `<div class="card"><h3>Sẵn sàng làm bài kiểm tra tuần này chưa?</h3>
+      <p style="color:var(--text3);font-size:13px;">Câu hỏi tổng hợp Đọc hiểu, Từ vựng, Ngữ pháp theo cấp độ hiện tại (chọn ngẫu nhiên mỗi tuần).</p>
+      <button class="btn" onclick="batDauKiemTraTuan()">Bắt đầu kiểm tra</button>
+    </div>`;
+  }
+
+  if(lichSu.length){
+    html += `<div class="card"><h3>Lịch sử điểm theo tuần</h3><canvas id="bieuDoTuan" height="140"></canvas>
+      <div id="bangLichSuTuan"></div></div>`;
+  }
+
+  document.getElementById('noiDungChinh').innerHTML = html;
+
+  if(lichSu.length){
+    if(window.Chart && !window.__chartLoadFailed){
+      const ctx = document.getElementById('bieuDoTuan').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: { labels: lichSu.map(x=>x.tuanISO), datasets: [{ label: 'Điểm (%)', data: lichSu.map(x=>Math.round(x.tongDiem/(x.soCauTong||10)*100)), borderColor:'#E77918', backgroundColor:'#FBD9B8', tension:.3 }] },
+        options: { scales: { y: { min:0, max:100 } }, plugins:{ legend:{ display:false } } }
+      });
+    } else {
+      let tbl = `<table class="bang"><thead><tr><th>Tuần</th><th>Điểm</th><th>Nhận xét</th></tr></thead><tbody>`;
+      lichSu.forEach(x => tbl += `<tr><td data-label="Tuần">${x.tuanISO}</td><td data-label="Điểm">${x.tongDiem}/${x.soCauTong||10}</td><td data-label="Nhận xét">${escapeHtml(x.nhanXet)}</td></tr>`);
+      tbl += `</tbody></table>`;
+      document.getElementById('bangLichSuTuan').innerHTML = tbl;
+    }
+  }
+}
+function xaoTron(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+let deThiTuanHienTai = null;
+function batDauKiemTraTuan(){
+  const hv = hocSinh();
+  const pool = nganHangKiemTraTuan(hv.capDo);
+  const soCau = Math.min(10, pool.length);
+  deThiTuanHienTai = xaoTron(pool).slice(0, soCau);
+  let html = `<div class="card"><h2>Bài kiểm tra tuần</h2>`;
+  let doanVanTruoc = null;
+  deThiTuanHienTai.forEach((q, i) => {
+    if(q.doanVan && q.doanVan !== doanVanTruoc){
+      html += `<p style="line-height:1.6;background:var(--wash3);padding:10px;border-radius:8px;">${escapeHtml(q.doanVan)}</p>`;
+    }
+    doanVanTruoc = q.doanVan || null;
+    html += `<div class="cau-hoi-box" id="ktq_${i}"><div class="hoi">${i+1}. [${q.phan}] ${escapeHtml(q.hoi)}</div>`;
+    q.luaChon.forEach((lc,j) => html += `<label class="lua-chon-hang"><input type="radio" name="kt_${i}" value="${j}"> ${escapeHtml(lc)}</label>`);
+    html += `</div>`;
+  });
+  html += `<button class="btn" onclick="nopKiemTraTuan()">Nộp bài</button></div>`;
+  document.getElementById('noiDungChinh').innerHTML = html;
+}
+function nopKiemTraTuan(){
+  const cauHoiDaLam = deThiTuanHienTai;
+  let dung = 0, thieu = 0;
+  const diemTungPhan = {};
+  cauHoiDaLam.forEach((q, i) => {
+    const chosen = document.querySelector(`input[name="kt_${i}"]:checked`);
+    if(!chosen){ thieu++; return; }
+    diemTungPhan[q.phan] = diemTungPhan[q.phan] || { dung:0, tong:0 };
+    diemTungPhan[q.phan].tong++;
+    if(Number(chosen.value) === q.dapAnDung){ dung++; diemTungPhan[q.phan].dung++; }
+  });
+  if(thieu > 0){ toast(`Em còn ${thieu} câu chưa trả lời`); return; }
+  cauHoiDaLam.forEach(q => { if(!diemTungPhan[q.phan]) diemTungPhan[q.phan] = {dung:0,tong:0}; });
+  const ty = dung / cauHoiDaLam.length;
+  let nhanXet;
+  if(ty >= 0.8) nhanXet = 'Xuất sắc! Em nắm bài rất tốt.';
+  else if(ty >= 0.6) nhanXet = 'Khá tốt! Em cố gắng ôn thêm phần còn sai nhé.';
+  else nhanXet = 'Em cần luyện tập thêm các bài học trong tuần này.';
+
+  const attempt = { tuanISO: tuanHienTai(), ngayLam: todayStr(), diemTungPhan, tongDiem: dung, soCauTong: cauHoiDaLam.length, nhanXet };
+  const list = dsKiemTraTuan(); list.push(attempt);
+  locSet(kKiemTraTuan(idHienTai()), list);
+  ghiTienDo('kiemtratuan', dung);
+  toast(`Nộp bài thành công! Điểm: ${dung}/${cauHoiDaLam.length}`);
+  renderKiemTraTuan();
+}
+
+/* ===== Hồ sơ ===== */
+function renderHoSo(){
+  const hv = hocSinh();
+  const khaoSat = loc(kKhaoSat(hv.id), null);
+  let html = `<h2>👤 Hồ sơ học viên</h2>
+    <div class="card">
+      <div class="form-hang"><label>Họ tên</label><input id="hsHoTen" value="${escapeHtml(hv.hoTen)}"></div>
+      <div class="form-hang"><label>Lớp</label>
+        <select id="hsLop">${Array.from({length:9},(_,i)=>i+1).map(l=>`<option value="${l}" ${l===hv.lop?'selected':''}>Lớp ${l}</option>`).join('')}</select>
+      </div>
+      <div class="form-hang"><label>Cấp độ hiện tại</label>
+        <select id="hsCapDo">${NOIDUNG.capDo.map(c=>`<option value="${c.id}" ${c.id===hv.capDo?'selected':''}>${c.ten} (${c.khoiLop})</option>`).join('')}</select>
+        <p style="color:var(--text3);font-size:12px;margin-top:4px;">${escapeHtml(mucTieuCapDo(hv.capDo))}</p>
+      </div>
+      <button class="btn" onclick="luuHoSo()">Lưu thay đổi</button>
+    </div>
+    <div class="card">
+      <h3>Khảo sát đầu vào</h3>
+      ${khaoSat ? `<p>Đã làm ngày ${khaoSat.ngayLam} · Điểm ${khaoSat.diem}/${khaoSat.diemToiDa || 24} · Đề xuất: ${tenCapDo(khaoSat.capDoDeXuat)}</p>` : '<p>Chưa làm khảo sát.</p>'}
+      <button class="btn phu" onclick="lamLaiKhaoSat()">Làm lại khảo sát đầu vào</button>
+    </div>
+    <div class="card">
+      <h3>Sao lưu dữ liệu</h3>
+      <p style="color:var(--text3);font-size:13px;">Dữ liệu chỉ lưu trên máy này. Xuất file JSON để sao lưu hoặc chuyển sang máy khác.</p>
+      <button class="btn phu" onclick="xuatDuLieu()">⬇️ Xuất dữ liệu (JSON)</button>
+      <label class="btn trung-tinh" style="display:inline-block;">⬆️ Nhập dữ liệu<input type="file" accept="application/json" style="display:none;" onchange="nhapDuLieu(event)"></label>
+    </div>
+    <div class="card">
+      <h3>Nội dung học</h3>
+      <p style="color:var(--text3);font-size:13px;">Thêm bài học, câu hỏi khảo sát, câu hỏi kiểm tra tuần mới — áp dụng cho TẤT CẢ học viên trên máy này.</p>
+      <button class="btn phu" onclick="moQuanLyNoiDung()">⚙️ Quản lý nội dung học</button>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);">Vùng nguy hiểm</h3>
+      <button class="btn" style="background:var(--red);" onclick="xoaHocVien('${hv.id}')">Xoá hồ sơ học viên này</button>
+    </div>`;
+  document.getElementById('noiDungChinh').innerHTML = html;
+}
+function luuHoSo(){
+  const ds = dsHocVien(); const idx = ds.findIndex(s=>s.id===idHienTai());
+  ds[idx].hoTen = document.getElementById('hsHoTen').value.trim() || ds[idx].hoTen;
+  ds[idx].lop = Number(document.getElementById('hsLop').value);
+  ds[idx].capDo = document.getElementById('hsCapDo').value;
+  luuDsHocVien(ds);
+  toast('Đã lưu hồ sơ');
+  capNhatHeaderTabbar(); renderHoSo();
+}
+function lamLaiKhaoSat(){ state.laiKhaoSat = true; renderKhaoSat(); }
+function xuatDuLieu(){
+  const id = idHienTai();
+  const data = {
+    hoSo: dsHocVien().find(s=>s.id===id),
+    khaoSat: loc(kKhaoSat(id), null),
+    baiHoc: loc(kBaiHoc(id), []),
+    tienDo: loc(kTienDo(id), []),
+    kiemTraTuan: loc(kKiemTraTuan(id), [])
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `hocanh_${data.hoSo.hoTen.replace(/\s+/g,'_')}_${todayStr()}.json`;
+  a.click();
+}
+function nhapDuLieu(evt){
+  const file = evt.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      const id = idHienTai();
+      if(data.khaoSat) locSet(kKhaoSat(id), data.khaoSat);
+      if(data.baiHoc) locSet(kBaiHoc(id), data.baiHoc);
+      if(data.tienDo) locSet(kTienDo(id), data.tienDo);
+      if(data.kiemTraTuan) locSet(kKiemTraTuan(id), data.kiemTraTuan);
+      toast('Nhập dữ liệu thành công'); render();
+    }catch(e){ toast('File không hợp lệ'); }
+  };
+  reader.readAsText(file);
+}
+
+/* ===== Quản lý nội dung học (áp dụng chung cho mọi học viên trên máy này) ===== */
+let dangQuanLy = false;
+let quanLySubTab = 'baihoc';
+let qlCapDo = 'khoiDong';
+let qlKyNang = 'nghe';
+let formCauHoiCounter = 0;
+
+function moQuanLyNoiDung(){ dangQuanLy = true; quanLySubTab = 'baihoc'; render(); window.scrollTo(0,0); }
+function dongQuanLyNoiDung(){ dangQuanLy = false; render(); }
+function chonQuanLySubTab(tab){ quanLySubTab = tab; renderManHinhQuanLy(); }
+
+function renderManHinhQuanLy(){
+  let html = `<div class="toolbar">
+    <div>
+      <button class="btn ${quanLySubTab==='baihoc'?'':'trung-tinh'} nho" onclick="chonQuanLySubTab('baihoc')">Bài học</button>
+      <button class="btn ${quanLySubTab==='khaosat'?'':'trung-tinh'} nho" onclick="chonQuanLySubTab('khaosat')">Khảo sát đầu vào</button>
+      <button class="btn ${quanLySubTab==='kiemtra'?'':'trung-tinh'} nho" onclick="chonQuanLySubTab('kiemtra')">Kiểm tra tuần</button>
+    </div>
+    <div>
+      <button class="btn phu nho" onclick="xuatNoiDungTuyChinh()">⬇️ Xuất toàn bộ</button>
+      <label class="btn trung-tinh nho" style="display:inline-block;">⬆️ Nhập toàn bộ<input type="file" accept="application/json" style="display:none;" onchange="nhapToanBoTuyChinh(event)"></label>
+    </div>
+  </div>
+  <div id="noiDungQuanLySub"></div>`;
+  document.getElementById('noiDungQuanLy').innerHTML = html;
+  if(quanLySubTab==='baihoc') renderQuanLyBaiHoc();
+  else if(quanLySubTab==='khaosat') renderQuanLyKhaoSat();
+  else renderQuanLyKiemTra();
+}
+function xuatNoiDungTuyChinh(){
+  const blob = new Blob([JSON.stringify(tuyChinh(), null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `hocanh_noidung_tuychinh_${todayStr()}.json`;
+  a.click();
+}
+function nhapToanBoTuyChinh(evt){
+  const file = evt.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{ luuTuyChinh(JSON.parse(reader.result)); toast('Đã khôi phục nội dung tuỳ chỉnh'); renderManHinhQuanLy(); }
+    catch(e){ toast('File không hợp lệ'); }
+  };
+  reader.readAsText(file);
+}
+
+/* --- Câu hỏi trắc nghiệm dùng chung (Nghe/Đọc/Khảo sát/Kiểm tra tuần) --- */
+function themHangCauHoi(containerId){
+  containerId = containerId || 'fCauHoiList';
+  formCauHoiCounter++;
+  const n = formCauHoiCounter;
+  const html = `<div class="cau-hoi-box qlch-item" data-n="${n}">
+    <div class="form-hang"><label>Câu hỏi</label><input class="qlch-hoi" placeholder="Câu hỏi..."></div>
+    ${[0,1,2].map(j => `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <input type="radio" name="qlch_dung_${containerId}_${n}" value="${j}" ${j===0?'checked':''}>
+      <input class="qlch-lc" placeholder="Lựa chọn ${j+1}${j===0?' (tích chọn ở đáp án đúng)':''}" style="flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:4px;">
+    </div>`).join('')}
+    <button class="btn nho trung-tinh" onclick="this.closest('.qlch-item').remove()">Xoá câu hỏi này</button>
+  </div>`;
+  document.getElementById(containerId).insertAdjacentHTML('beforeend', html);
+}
+function thuThapCauHoiForm(containerId){
+  containerId = containerId || 'fCauHoiList';
+  return Array.from(document.querySelectorAll('#'+containerId+' .qlch-item')).map(item => {
+    const hoi = item.querySelector('.qlch-hoi').value.trim();
+    const luaChon = Array.from(item.querySelectorAll('.qlch-lc')).map(i=>i.value.trim());
+    const checked = item.querySelector('input[type=radio]:checked');
+    const dapAnDung = checked ? Number(checked.value) : 0;
+    return { hoi, luaChon, dapAnDung };
+  }).filter(q => q.hoi && q.luaChon.every(l=>l));
+}
+function themHangTuVung(){
+  const html = `<div style="display:flex;gap:8px;margin-bottom:6px;" class="qltv-item">
+    <input class="qltv-tu" placeholder="Từ (VD: apple)" style="flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:4px;">
+    <input class="qltv-nghia" placeholder="Nghĩa (VD: quả táo)" style="flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:4px;">
+    <button class="btn nho trung-tinh" onclick="this.closest('.qltv-item').remove()">Xoá</button>
+  </div>`;
+  document.getElementById('fTuVungList').insertAdjacentHTML('beforeend', html);
+}
+function thuThapTuVungForm(){
+  return Array.from(document.querySelectorAll('#fTuVungList .qltv-item')).map(item => ({
+    tu: item.querySelector('.qltv-tu').value.trim(), nghia: item.querySelector('.qltv-nghia').value.trim()
+  })).filter(t=>t.tu && t.nghia);
+}
+function themHangHoiThoai(){
+  const html = `<div style="display:flex;gap:8px;margin-bottom:6px;align-items:center;" class="qlht-item">
+    <select class="qlht-nguoi" style="padding:6px;border:1px solid var(--border);border-radius:4px;"><option value="A">A</option><option value="B">B</option></select>
+    <input class="qlht-cau" placeholder="Câu thoại..." style="flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:4px;">
+    <button class="btn nho trung-tinh" onclick="this.closest('.qlht-item').remove()">Xoá</button>
+  </div>`;
+  document.getElementById('fHoiThoaiList').insertAdjacentHTML('beforeend', html);
+}
+function thuThapHoiThoaiForm(){
+  return Array.from(document.querySelectorAll('#fHoiThoaiList .qlht-item')).map(item => ({
+    nguoiNoi: item.querySelector('.qlht-nguoi').value, cau: item.querySelector('.qlht-cau').value.trim()
+  })).filter(h=>h.cau);
+}
+function docFileJSONVaoTextarea(evt, taId){
+  const file = evt.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { document.getElementById(taId).value = reader.result; };
+  reader.readAsText(file);
+}
+
+/* --- Quản lý: Bài học --- */
+function renderQuanLyBaiHoc(){
+  const goc = NOIDUNG.baiHoc[qlCapDo][qlKyNang];
+  const them = tuyChinh().baiHoc[qlCapDo][qlKyNang];
+  let html = `<div class="card">
+    <div class="form-hang"><label>Cấp độ</label><select onchange="qlCapDo=this.value; renderQuanLyBaiHoc()">${NOIDUNG.capDo.map(c=>`<option value="${c.id}" ${c.id===qlCapDo?'selected':''}>${c.ten}</option>`).join('')}</select></div>
+    <div class="form-hang"><label>Kỹ năng</label><select onchange="qlKyNang=this.value; renderQuanLyBaiHoc()">${Object.keys(TEN_KY_NANG).map(k=>`<option value="${k}" ${k===qlKyNang?'selected':''}>${TEN_KY_NANG[k]}</option>`).join('')}</select></div>
+  </div>
+  <div class="card"><h3>Bài có sẵn (${goc.length})</h3>
+    ${goc.map(b=>`<div class="bai-hoc-item"><div class="icon-ky-nang">${ICON_KY_NANG[qlKyNang]}</div><div class="noi-dung"><div class="tieu-de">${escapeHtml(b.tieuDe)}</div></div><span class="badge chuaxong">Có sẵn</span></div>`).join('')}
+  </div>
+  <div class="card"><h3>Bài tự thêm (${them.length})</h3>
+    ${them.length===0 ? '<p style="color:var(--text3);font-size:13px;">Chưa có bài tự thêm.</p>' : them.map(b=>`<div class="bai-hoc-item"><div class="icon-ky-nang">${ICON_KY_NANG[qlKyNang]}</div><div class="noi-dung"><div class="tieu-de">${escapeHtml(b.tieuDe)}</div></div><button class="btn nho" style="background:var(--red)" onclick="xoaBaiHocTuyChinhUI('${b.id}')">Xoá</button></div>`).join('')}
+    <button class="btn" style="margin-top:10px;" onclick="hienFormThemBaiHoc()">+ Thêm bài học mới</button>
+    <button class="btn phu" style="margin-top:10px;" onclick="hienFormNhapJSONBaiHoc()">⬆️ Nhập hàng loạt (JSON)</button>
+    <div id="formBaiHocMoi"></div>
+  </div>`;
+  document.getElementById('noiDungQuanLySub').innerHTML = html;
+}
+function xoaBaiHocTuyChinhUI(id){ xoaBaiHocTuyChinh(qlCapDo, qlKyNang, id); toast('Đã xoá bài học'); renderQuanLyBaiHoc(); }
+
+function hienFormThemBaiHoc(){
+  formCauHoiCounter = 0;
+  let inner = `<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+    <div class="form-hang"><label>Tiêu đề</label><input id="fTieuDe" placeholder="VD: My Weekend"></div>`;
+  if(qlKyNang==='nghe'){
+    inner += `<div class="form-hang"><label>Văn bản (sẽ được đọc to)</label><textarea id="fVanBan" rows="3"></textarea></div>
+      <div id="fCauHoiList"></div>
+      <button class="btn phu nho" onclick="themHangCauHoi()">+ Thêm câu hỏi</button>`;
+  } else if(qlKyNang==='doc'){
+    inner += `<div class="form-hang"><label>Đoạn văn</label><textarea id="fDoanVan" rows="3"></textarea></div>
+      <div id="fTuVungList"></div>
+      <button class="btn phu nho" onclick="themHangTuVung()">+ Thêm từ vựng</button>
+      <div id="fCauHoiList" style="margin-top:10px;"></div>
+      <button class="btn phu nho" onclick="themHangCauHoi()">+ Thêm câu hỏi</button>`;
+  } else if(qlKyNang==='noi'){
+    inner += `<div id="fHoiThoaiList"></div>
+      <button class="btn phu nho" onclick="themHangHoiThoai()">+ Thêm câu thoại</button>
+      <div class="form-hang" style="margin-top:10px;"><label>Gợi ý luyện tập</label><textarea id="fGoiY" rows="2"></textarea></div>`;
+  } else if(qlKyNang==='viet'){
+    inner += `<div class="form-hang"><label>Đề bài</label><textarea id="fDeBai" rows="2"></textarea></div>
+      <div class="form-hang"><label>Gợi ý</label><textarea id="fGoiY" rows="2"></textarea></div>
+      <div class="form-hang"><label>Số từ mục tiêu</label><input id="fSoTu" type="number" value="30"></div>
+      <div class="form-hang"><label>Bài mẫu</label><textarea id="fBaiMau" rows="3"></textarea></div>`;
+  }
+  inner += `<button class="btn" style="margin-top:10px;" onclick="luuBaiHocMoiTuForm()">Lưu bài học</button>
+    <button class="btn trung-tinh" style="margin-top:10px;" onclick="document.getElementById('formBaiHocMoi').innerHTML=''">Huỷ</button>
+  </div>`;
+  document.getElementById('formBaiHocMoi').innerHTML = inner;
+  if(qlKyNang==='nghe' || qlKyNang==='doc') themHangCauHoi();
+  if(qlKyNang==='noi'){ themHangHoiThoai(); themHangHoiThoai(); }
+}
+function luuBaiHocMoiTuForm(){
+  const tieuDe = document.getElementById('fTieuDe').value.trim();
+  if(!tieuDe){ toast('Em nhập tiêu đề bài học'); return; }
+  let baiHoc = { tieuDe };
+  if(qlKyNang==='nghe'){
+    baiHoc.vanBan = document.getElementById('fVanBan').value.trim();
+    baiHoc.cauHoi = thuThapCauHoiForm();
+    if(!baiHoc.vanBan || baiHoc.cauHoi.length===0){ toast('Cần nhập văn bản và ít nhất 1 câu hỏi'); return; }
+  } else if(qlKyNang==='doc'){
+    baiHoc.doanVan = document.getElementById('fDoanVan').value.trim();
+    baiHoc.tuVung = thuThapTuVungForm();
+    baiHoc.cauHoi = thuThapCauHoiForm();
+    if(!baiHoc.doanVan || baiHoc.cauHoi.length===0){ toast('Cần nhập đoạn văn và ít nhất 1 câu hỏi'); return; }
+  } else if(qlKyNang==='noi'){
+    baiHoc.hoiThoai = thuThapHoiThoaiForm();
+    baiHoc.goiY = document.getElementById('fGoiY').value.trim();
+    if(baiHoc.hoiThoai.length===0){ toast('Cần nhập ít nhất 1 câu thoại'); return; }
+  } else if(qlKyNang==='viet'){
+    baiHoc.deBai = document.getElementById('fDeBai').value.trim();
+    baiHoc.goiY = document.getElementById('fGoiY').value.trim();
+    baiHoc.soTuMucTieu = Number(document.getElementById('fSoTu').value) || 20;
+    baiHoc.baiMau = document.getElementById('fBaiMau').value.trim();
+    if(!baiHoc.deBai){ toast('Cần nhập đề bài'); return; }
+  }
+  themBaiHocMoi(qlCapDo, qlKyNang, baiHoc);
+  toast('Đã thêm bài học mới!');
+  renderQuanLyBaiHoc();
+}
+function mauJSONBaiHoc(){
+  if(qlKyNang==='nghe') return [{ tieuDe:'Ví dụ', vanBan:'A short text to listen to.', cauHoi:[{hoi:'Question?',luaChon:['A','B','C'],dapAnDung:0}] }];
+  if(qlKyNang==='doc') return [{ tieuDe:'Ví dụ', doanVan:'A short passage.', tuVung:[{tu:'apple',nghia:'quả táo'}], cauHoi:[{hoi:'Question?',luaChon:['A','B','C'],dapAnDung:0}] }];
+  if(qlKyNang==='noi') return [{ tieuDe:'Ví dụ', hoiThoai:[{nguoiNoi:'A',cau:'Hello!'},{nguoiNoi:'B',cau:'Hi there!'}], goiY:'Luyện đọc to.' }];
+  return [{ tieuDe:'Ví dụ', deBai:'Write about...', goiY:'Dùng mẫu câu...', soTuMucTieu:30, baiMau:'Sample answer...' }];
+}
+function hienFormNhapJSONBaiHoc(){
+  document.getElementById('formBaiHocMoi').innerHTML = `<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+    <p style="font-size:13px;color:var(--text3);">Dán 1 mảng JSON các bài học (đúng định dạng ${TEN_KY_NANG[qlKyNang]}) vào ô dưới. Mẫu:</p>
+    <pre style="background:var(--wash3);padding:10px;border-radius:8px;font-size:11px;overflow:auto;">${escapeHtml(JSON.stringify(mauJSONBaiHoc(), null, 2))}</pre>
+    <div class="form-hang"><textarea id="fJSONBaiHoc" rows="8" placeholder="Dán JSON vào đây..."></textarea></div>
+    <label class="btn trung-tinh" style="display:inline-block;">Hoặc chọn file .json<input type="file" accept="application/json" style="display:none;" onchange="docFileJSONVaoTextarea(event,'fJSONBaiHoc')"></label>
+    <button class="btn" onclick="nhapJSONBaiHoc()">Nhập vào ngân hàng</button>
+    <button class="btn trung-tinh" onclick="document.getElementById('formBaiHocMoi').innerHTML=''">Huỷ</button>
+  </div>`;
+}
+function nhapJSONBaiHoc(){
+  let arr;
+  try{ arr = JSON.parse(document.getElementById('fJSONBaiHoc').value); }catch(e){ toast('JSON không hợp lệ'); return; }
+  if(!Array.isArray(arr)){ toast('Cần là 1 mảng bài học'); return; }
+  arr.forEach(b => themBaiHocMoi(qlCapDo, qlKyNang, b));
+  toast(`Đã nhập ${arr.length} bài học`);
+  renderQuanLyBaiHoc();
+}
+
+/* --- Quản lý: Khảo sát đầu vào --- */
+function renderQuanLyKhaoSat(){
+  const them = tuyChinh().khaoSat;
+  let html = `<div class="card"><h3>Câu hỏi có sẵn (${NOIDUNG.khaoSat.length})</h3>
+    ${NOIDUNG.khaoSat.map(q=>`<div class="cau-hoi-box"><div class="hoi">${escapeHtml(q.hoi)}</div><span class="badge chuaxong">Có sẵn · mức ${q.mucDo}</span></div>`).join('')}
+  </div>
+  <div class="card"><h3>Câu hỏi tự thêm (${them.length})</h3>
+    ${them.length===0 ? '<p style="color:var(--text3);font-size:13px;">Chưa có câu hỏi tự thêm.</p>' : them.map(q=>`<div class="cau-hoi-box"><div class="hoi">${escapeHtml(q.hoi)}</div><span class="badge xong">Mức ${q.mucDo}</span> <button class="btn nho" style="background:var(--red)" onclick="xoaKhaoSatTuyChinhUI('${q.id}')">Xoá</button></div>`).join('')}
+    <button class="btn" style="margin-top:10px;" onclick="hienFormThemKhaoSat()">+ Thêm câu hỏi</button>
+    <button class="btn phu" style="margin-top:10px;" onclick="hienFormNhapJSONKhaoSat()">⬆️ Nhập hàng loạt (JSON)</button>
+    <div id="formKhaoSatMoi"></div>
+  </div>`;
+  document.getElementById('noiDungQuanLySub').innerHTML = html;
+}
+function xoaKhaoSatTuyChinhUI(id){ xoaKhaoSatTuyChinh(id); toast('Đã xoá'); renderQuanLyKhaoSat(); }
+function hienFormThemKhaoSat(){
+  formCauHoiCounter = 0;
+  document.getElementById('formKhaoSatMoi').innerHTML = `<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+    <div id="fKSList"></div>
+    <div class="form-hang"><label>Mức độ</label><select id="fKSMucDo"><option value="1">1 - Giai đoạn 1–3</option><option value="2">2 - Giai đoạn 4–6</option><option value="3">3 - Giai đoạn 7–9</option></select></div>
+    <button class="btn" onclick="luuKhaoSatMoiTuForm()">Lưu câu hỏi</button>
+    <button class="btn trung-tinh" onclick="document.getElementById('formKhaoSatMoi').innerHTML=''">Huỷ</button>
+  </div>`;
+  themHangCauHoi('fKSList');
+}
+function luuKhaoSatMoiTuForm(){
+  const list = thuThapCauHoiForm('fKSList');
+  if(list.length===0){ toast('Em nhập câu hỏi trước nhé'); return; }
+  themKhaoSatMoi(Object.assign(list[0], { mucDo: Number(document.getElementById('fKSMucDo').value) }));
+  toast('Đã thêm câu hỏi khảo sát!');
+  renderQuanLyKhaoSat();
+}
+function hienFormNhapJSONKhaoSat(){
+  const mau = [{ hoi:'What color is the sky?', luaChon:['Red','Blue','Green'], dapAnDung:1, mucDo:1 }];
+  document.getElementById('formKhaoSatMoi').innerHTML = `<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+    <p style="font-size:13px;color:var(--text3);">Dán 1 mảng JSON câu hỏi khảo sát. Mẫu:</p>
+    <pre style="background:var(--wash3);padding:10px;border-radius:8px;font-size:11px;overflow:auto;">${escapeHtml(JSON.stringify(mau, null, 2))}</pre>
+    <div class="form-hang"><textarea id="fJSONKhaoSat" rows="8" placeholder="Dán JSON vào đây..."></textarea></div>
+    <label class="btn trung-tinh" style="display:inline-block;">Hoặc chọn file .json<input type="file" accept="application/json" style="display:none;" onchange="docFileJSONVaoTextarea(event,'fJSONKhaoSat')"></label>
+    <button class="btn" onclick="nhapJSONKhaoSat()">Nhập vào ngân hàng</button>
+    <button class="btn trung-tinh" onclick="document.getElementById('formKhaoSatMoi').innerHTML=''">Huỷ</button>
+  </div>`;
+}
+function nhapJSONKhaoSat(){
+  let arr;
+  try{ arr = JSON.parse(document.getElementById('fJSONKhaoSat').value); }catch(e){ toast('JSON không hợp lệ'); return; }
+  if(!Array.isArray(arr)){ toast('Cần là 1 mảng câu hỏi'); return; }
+  arr.forEach(q => themKhaoSatMoi(q));
+  toast(`Đã nhập ${arr.length} câu hỏi`);
+  renderQuanLyKhaoSat();
+}
+
+/* --- Quản lý: Kiểm tra tuần --- */
+function renderQuanLyKiemTra(){
+  const goc = NOIDUNG.kiemTraTuan[qlCapDo] || [];
+  const them = tuyChinh().kiemTraTuan[qlCapDo] || [];
+  let html = `<div class="card"><div class="form-hang"><label>Cấp độ</label><select onchange="qlCapDo=this.value; renderQuanLyKiemTra()">${NOIDUNG.capDo.map(c=>`<option value="${c.id}" ${c.id===qlCapDo?'selected':''}>${c.ten}</option>`).join('')}</select></div></div>
+  <div class="card"><h3>Ngân hàng có sẵn (${goc.length})</h3>
+    ${goc.map(q=>`<div class="cau-hoi-box"><div class="hoi">[${q.phan}] ${escapeHtml(q.hoi)}</div></div>`).join('')}
+  </div>
+  <div class="card"><h3>Câu hỏi tự thêm (${them.length})</h3>
+    ${them.length===0 ? '<p style="color:var(--text3);font-size:13px;">Chưa có câu hỏi tự thêm.</p>' : them.map(q=>`<div class="cau-hoi-box"><div class="hoi">[${q.phan}] ${escapeHtml(q.hoi)}</div><button class="btn nho" style="background:var(--red)" onclick="xoaKiemTraTuanTuyChinhUI('${q.id}')">Xoá</button></div>`).join('')}
+    <button class="btn" style="margin-top:10px;" onclick="hienFormThemKiemTra()">+ Thêm câu hỏi</button>
+    <button class="btn phu" style="margin-top:10px;" onclick="hienFormNhapJSONKiemTra()">⬆️ Nhập hàng loạt (JSON)</button>
+    <div id="formKiemTraMoi"></div>
+  </div>`;
+  document.getElementById('noiDungQuanLySub').innerHTML = html;
+}
+function xoaKiemTraTuanTuyChinhUI(id){ xoaKiemTraTuanTuyChinh(qlCapDo, id); toast('Đã xoá'); renderQuanLyKiemTra(); }
+function hienFormThemKiemTra(){
+  formCauHoiCounter = 0;
+  document.getElementById('formKiemTraMoi').innerHTML = `<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+    <div id="fKTList"></div>
+    <div class="form-hang"><label>Phần</label><select id="fKTPhan"><option>Đọc hiểu</option><option>Từ vựng</option><option>Ngữ pháp</option></select></div>
+    <div class="form-hang"><label>Đoạn văn (chỉ cần nếu là Đọc hiểu)</label><textarea id="fKTDoanVan" rows="2"></textarea></div>
+    <button class="btn" onclick="luuKiemTraMoiTuForm()">Lưu câu hỏi</button>
+    <button class="btn trung-tinh" onclick="document.getElementById('formKiemTraMoi').innerHTML=''">Huỷ</button>
+  </div>`;
+  themHangCauHoi('fKTList');
+}
+function luuKiemTraMoiTuForm(){
+  const list = thuThapCauHoiForm('fKTList');
+  if(list.length===0){ toast('Em nhập câu hỏi trước nhé'); return; }
+  const phan = document.getElementById('fKTPhan').value;
+  const doanVan = document.getElementById('fKTDoanVan').value.trim();
+  themKiemTraTuanMoi(qlCapDo, Object.assign(list[0], { phan }, doanVan ? { doanVan } : {}));
+  toast('Đã thêm câu hỏi kiểm tra tuần!');
+  renderQuanLyKiemTra();
+}
+function hienFormNhapJSONKiemTra(){
+  const mau = [{ hoi:'What is the past tense of "go"?', luaChon:['goed','went','gone'], dapAnDung:1, phan:'Ngữ pháp' }];
+  document.getElementById('formKiemTraMoi').innerHTML = `<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+    <p style="font-size:13px;color:var(--text3);">Dán 1 mảng JSON câu hỏi kiểm tra tuần (phan: "Đọc hiểu"/"Từ vựng"/"Ngữ pháp", doanVan tuỳ chọn). Mẫu:</p>
+    <pre style="background:var(--wash3);padding:10px;border-radius:8px;font-size:11px;overflow:auto;">${escapeHtml(JSON.stringify(mau, null, 2))}</pre>
+    <div class="form-hang"><textarea id="fJSONKiemTra" rows="8" placeholder="Dán JSON vào đây..."></textarea></div>
+    <label class="btn trung-tinh" style="display:inline-block;">Hoặc chọn file .json<input type="file" accept="application/json" style="display:none;" onchange="docFileJSONVaoTextarea(event,'fJSONKiemTra')"></label>
+    <button class="btn" onclick="nhapJSONKiemTra()">Nhập vào ngân hàng</button>
+    <button class="btn trung-tinh" onclick="document.getElementById('formKiemTraMoi').innerHTML=''">Huỷ</button>
+  </div>`;
+}
+function nhapJSONKiemTra(){
+  let arr;
+  try{ arr = JSON.parse(document.getElementById('fJSONKiemTra').value); }catch(e){ toast('JSON không hợp lệ'); return; }
+  if(!Array.isArray(arr)){ toast('Cần là 1 mảng câu hỏi'); return; }
+  arr.forEach(q => themKiemTraTuanMoi(qlCapDo, q));
+  toast(`Đã nhập ${arr.length} câu hỏi`);
+  renderQuanLyKiemTra();
+}
+
+/* ===== Màn hình chọn hồ sơ ===== */
+function renderChonHoSo(){
+  const ds = dsHocVien();
+  let html = `<h1>📚 Học Tiếng Anh</h1><p class="phu-de">Chọn hồ sơ học viên để bắt đầu</p>`;
+  ds.forEach(hv => {
+    html += `<div class="the-hoc-vien" onclick="chonHocVien('${hv.id}')">
+      <div class="avatar">${escapeHtml(hv.hoTen.charAt(0).toUpperCase())}</div>
+      <div class="thong-tin"><div class="ten">${escapeHtml(hv.hoTen)}</div><div class="lop">Lớp ${hv.lop} · ${tenCapDo(hv.capDo)}</div></div>
+      ${hv.pin ? '🔒' : ''}
+    </div>`;
+  });
+  html += `<button class="btn" style="width:100%;margin-top:10px;" onclick="hienFormThemHocVien()">+ Thêm học viên mới</button>
+    <div id="formThemHocVien"></div>
+    <div style="text-align:center;margin-top:15px;"><a href="#" onclick="moQuanLyNoiDung();return false;" style="color:var(--text3);font-size:12px;">⚙️ Quản lý nội dung học (dành cho phụ huynh/giáo viên)</a></div>`;
+  document.getElementById('hopChonNoiDung').innerHTML = html;
+}
+function hienFormThemHocVien(){
+  document.getElementById('formThemHocVien').innerHTML = `
+    <div style="margin-top:15px;border-top:1px solid var(--border);padding-top:15px;">
+      <div class="form-hang"><label>Họ tên học viên</label><input id="tmHoTen" placeholder="VD: Nguyễn Văn A"></div>
+      <div class="form-hang"><label>Lớp</label>
+        <select id="tmLop">${Array.from({length:9},(_,i)=>i+1).map(l=>`<option value="${l}">Lớp ${l}</option>`).join('')}</select>
+      </div>
+      <div class="form-hang"><label>Mã PIN (tuỳ chọn, 4 số)</label><input id="tmPin" inputmode="numeric" maxlength="4" placeholder="Bỏ trống nếu không cần"></div>
+      <button class="btn" style="width:100%;" onclick="submitThemHocVien()">Tạo hồ sơ</button>
+    </div>`;
+}
+function submitThemHocVien(){
+  const hoTen = document.getElementById('tmHoTen').value.trim();
+  if(!hoTen){ toast('Em nhập họ tên nhé'); return; }
+  const lop = document.getElementById('tmLop').value;
+  const pin = document.getElementById('tmPin').value.trim();
+  if(pin && !/^\d{4}$/.test(pin)){ toast('Mã PIN phải gồm 4 chữ số'); return; }
+  taoHocVien(hoTen, lop, pin);
+}
+
+/* ===== Master render ===== */
+function capNhatHeaderTabbar(){
+  const hv = hocSinh(); if(!hv) return;
+  document.getElementById('headerAvatar').textContent = hv.hoTen.charAt(0).toUpperCase();
+  document.getElementById('headerTen').innerHTML = `${escapeHtml(hv.hoTen)}<br><span style="opacity:.7;">Lớp ${hv.lop}</span>`;
+  document.querySelectorAll('.tabbar button').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.tab));
+}
+function render(){
+  if(dangQuanLy){
+    document.getElementById('manHinhChonHoSo').classList.add('an');
+    document.getElementById('ungDungChinh').classList.add('an');
+    document.getElementById('manHinhQuanLy').classList.remove('an');
+    renderManHinhQuanLy();
+    return;
+  }
+  document.getElementById('manHinhQuanLy').classList.add('an');
+  const hv = hocSinh();
+  if(!hv){
+    document.getElementById('manHinhChonHoSo').classList.remove('an');
+    document.getElementById('ungDungChinh').classList.add('an');
+    renderChonHoSo();
+    return;
+  }
+  const khaoSat = loc(kKhaoSat(hv.id), null);
+  if(!khaoSat || state.laiKhaoSat){
+    document.getElementById('manHinhChonHoSo').classList.add('an');
+    document.getElementById('ungDungChinh').classList.remove('an');
+    renderKhaoSat();
+    return;
+  }
+  document.getElementById('manHinhChonHoSo').classList.add('an');
+  document.getElementById('ungDungChinh').classList.remove('an');
+  capNhatHeaderTabbar();
+
+  if(state.chiTiet){
+    const { kyNang, lessonId } = state.chiTiet;
+    if(kyNang==='nghe' || kyNang==='doc') renderChiTietNgheDoc(kyNang, lessonId);
+    else if(kyNang==='noi') renderChiTietNoi(lessonId);
+    else if(kyNang==='viet') renderChiTietViet(lessonId);
+    return;
+  }
+
+  switch(state.tab){
+    case 'trangchu': renderTrangChu(); break;
+    case 'nghe': renderDsNgheDoc('nghe'); break;
+    case 'doc': renderDsNgheDoc('doc'); break;
+    case 'noi': renderDsNoi(); break;
+    case 'viet': renderDsViet(); break;
+    case 'kiemtra': renderKiemTraTuan(); break;
+    case 'hoso': renderHoSo(); break;
+    default: renderTrangChu();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
